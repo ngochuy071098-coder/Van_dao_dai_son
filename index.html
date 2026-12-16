@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vấn Đạo Đại Sơn - Thất Đại Tiên Sơn 3D</title>
+  <title>Vấn Đạo Đại Sơn - Tiên Sơn · Vạn Bảo Các · Tàng Kinh Các</title>
   <style>
     * {
       box-sizing: border-box;
@@ -48,7 +48,7 @@
     .stage-3d-wrap {
       position: relative;
       width: 100%;
-      height: 520px;
+      height: 500px;
       border: 1px solid #8d754d;
       border-radius: 20px;
       overflow: hidden;
@@ -198,6 +198,224 @@
       font-size: 14px;
     }
 
+    /* ===== KHO BÁU VÀ CÔNG PHÁP ===== */
+    .inventory-section {
+      margin-top: 40px;
+      padding: 24px;
+      border: 1px solid #8d754d;
+      border-radius: 18px;
+      background: linear-gradient(145deg, #211b31, #0b0b16);
+    }
+
+    .section-heading {
+      text-align: center;
+      color: #f1d58d;
+      font-size: 28px;
+      letter-spacing: 3px;
+    }
+
+    .section-description {
+      text-align: center;
+      color: #aaa0b8;
+      margin: 8px 0 25px;
+    }
+
+    .item-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      gap: 13px;
+    }
+
+    .item-card {
+      border: 1px solid var(--rarity);
+      background: linear-gradient(145deg, #29243a, #11101b);
+      border-radius: 12px;
+      padding: 15px 10px;
+      text-align: center;
+      transition: 0.25s;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .item-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 0 17px var(--rarity);
+    }
+
+    .item-icon {
+      font-size: 36px;
+      margin-bottom: 8px;
+      filter: drop-shadow(0 0 8px var(--rarity));
+    }
+
+    .item-card h3 {
+      color: var(--rarity);
+      font-size: 15px;
+      min-height: 36px;
+      margin: 6px 0;
+    }
+
+    .item-card p {
+      color: #c5b9a5;
+      font-size: 12px;
+      line-height: 1.5;
+      margin: 4px 0;
+    }
+
+    .rarity-label {
+      color: var(--rarity);
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    .item-value {
+      color: #f4d58e;
+      font-weight: bold;
+    }
+
+    .item-card button,
+    .technique-card button,
+    .filter-bar button,
+    .reset-btn {
+      font-size: 12px;
+      padding: 9px 10px;
+      border-radius: 7px;
+      border: 0;
+      font-weight: bold;
+      cursor: pointer;
+      background: var(--rarity, #c69c50);
+      color: #17121b;
+    }
+
+    .item-card button {
+      width: 100%;
+      margin-top: 8px;
+    }
+
+    .item-card button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .filter-bar {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 20px 0;
+    }
+
+    .filter-bar button {
+      width: auto;
+      padding: 9px 14px;
+      background: #343044;
+      color: #f2dfb6;
+      border: 1px solid #66583e;
+    }
+
+    .filter-bar button.selected {
+      background: #c69c50;
+      color: #17121b;
+    }
+
+    .technique-card {
+      position: relative;
+      border: 1px solid var(--rarity);
+      border-radius: 14px;
+      padding: 18px;
+      background: linear-gradient(145deg, #282239, #10101b);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .technique-card h3 {
+      color: var(--rarity);
+      margin: 6px 0;
+    }
+
+    .technique-card p {
+      color: #c9c0b1;
+      line-height: 1.5;
+      font-size: 13px;
+      margin: 4px 0;
+    }
+
+    .technique-card button {
+      width: 100%;
+      margin-top: 10px;
+    }
+
+    .combat-area {
+      margin-top: 28px;
+      padding: 22px;
+      background: #0c101e;
+      border: 1px solid #a27b4b;
+      border-radius: 14px;
+    }
+
+    .enemy {
+      text-align: center;
+      font-size: 65px;
+      animation: enemyFloat 2.5s infinite ease-in-out;
+    }
+
+    @keyframes enemyFloat {
+      50% { transform: translateY(-9px); }
+    }
+
+    .enemy-hp {
+      height: 14px;
+      background: #38232d;
+      border-radius: 20px;
+      overflow: hidden;
+      margin: 12px 0;
+    }
+
+    .enemy-hp-fill {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, #e83c4b, #ffb05e);
+      transition: width 0.4s;
+    }
+
+    .combat-actions {
+      display: flex;
+      justify-content: center;
+      margin-top: 12px;
+    }
+
+    .reset-btn {
+      background: linear-gradient(90deg, #c69c50, #f3df9e);
+      color: #211629;
+      padding: 10px 18px;
+      font-size: 13px;
+    }
+
+    #battleLog {
+      background: #171525;
+      padding: 12px;
+      border-radius: 8px;
+      color: #dfd1ae;
+      min-height: 55px;
+      margin-top: 15px;
+      line-height: 1.6;
+    }
+
+    @keyframes skillFlash {
+      0% { opacity: 0; transform: scale(0.5); }
+      30% { opacity: 1; transform: scale(1.3); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    .skill-flash {
+      animation: skillFlash 0.7s ease-out;
+      color: var(--rarity);
+      font-weight: bold;
+    }
+
     footer {
       text-align: center;
       color: #8d806c;
@@ -208,18 +426,20 @@
 <body>
   <header>
     <h1>VẤN ĐẠO ĐẠI SƠN</h1>
-    <p>THẤT ĐẠI TIÊN SƠN · THẤT ĐẠI TIÊN Y · SÂN THI ĐẤU 3D</p>
+    <p>THẤT ĐẠI TIÊN SƠN · VẠN BẢO CÁC · TÀNG KINH CÁC</p>
   </header>
 
   <main class="container">
+    <!-- SÂN THI ĐẤU & 7 NGỌN NÚI 3D -->
     <div class="stage-3d-wrap">
       <div class="stage-badge" id="stageBadge">Sân Thi Đấu Trung Tâm · 7 Tiên Sơn Tọa Thiền</div>
       <div id="canvas3d"></div>
     </div>
 
+    <!-- BẢN ĐỒ THẤT ĐẠI TIÊN SƠN -->
     <section class="map-section">
       <h2 class="map-title">BẢN ĐỒ THẤT ĐẠI TIÊN SƠN</h2>
-      <p class="map-subtitle">Mỗi đỉnh núi có một đám mây linh khí, lầu các và tu sĩ tọa thiền riêng</p>
+      <p class="map-subtitle">Mỗi đỉnh núi có một đám mây linh khí và tu sĩ tọa thiền riêng</p>
 
       <div class="peak-tabs" id="peakTabs"></div>
 
@@ -237,6 +457,42 @@
         <button class="train-button" id="trainBtn">Tu Luyện Trên Đỉnh Này (+25%)</button>
         <div id="statusLog">Hãy chọn một ngọn núi hoặc bấm Tu Luyện.</div>
       </div>
+    </section>
+
+    <!-- VẠN BẢO CÁC -->
+    <section class="inventory-section">
+      <h2 class="section-heading">VẠN BẢO CÁC</h2>
+      <p class="section-description">Ba mươi kỳ trân dị bảo · Sáu đại phẩm cấp</p>
+
+      <div class="filter-bar" id="itemFilters"></div>
+      <div class="item-grid" id="itemGrid"></div>
+    </section>
+
+    <!-- TÀNG KINH CÁC -->
+    <section class="inventory-section">
+      <h2 class="section-heading">TÀNG KINH CÁC</h2>
+      <p class="section-description">Thập đại chiến đấu công pháp · Một niệm xuất chiêu</p>
+      <div class="item-grid" id="techniqueGrid"></div>
+    </section>
+
+    <!-- ĐẤU PHÁP ĐÀI -->
+    <section class="inventory-section combat-area">
+      <h2 class="section-heading">ĐẤU PHÁP ĐÀI</h2>
+      <p class="section-description">Thử nghiệm công pháp và sức mạnh tu luyện</p>
+
+      <div class="enemy" id="enemy">👹</div>
+      <h3 style="text-align:center;color:#e8bd78">Huyền Giáp Yêu Thú</h3>
+      <div class="enemy-hp">
+        <div class="enemy-hp-fill" id="enemyHp"></div>
+      </div>
+      <p style="text-align:center" id="hpText">Sinh lực: 10.000 / 10.000</p>
+      <p style="text-align:center;color:#d4c19b;margin-top:6px">
+        Chọn một công pháp trong Tàng Kinh Các để thi triển.
+      </p>
+      <div class="combat-actions">
+        <button class="reset-btn" onclick="resetEnemy()">Triệu Hồi Yêu Thú Mới</button>
+      </div>
+      <div id="battleLog">Yêu thú đang chờ khiêu chiến...</div>
     </section>
   </main>
 
@@ -344,7 +600,6 @@
     const spotLight = new THREE.PointLight(0xf1d58d, 5, 20);
     scene.add(spotLight);
 
-    // Sân thi đấu trung tâm
     const arena = new THREE.Mesh(
       new THREE.CylinderGeometry(7.2, 8.2, 0.6, 48),
       new THREE.MeshStandardMaterial({ color: 0x171525, roughness: 0.75 })
@@ -469,7 +724,6 @@
       peaks3D.push({ x, z, height: d.height, cloud, cultivator, ring });
     });
 
-    // Giao diện bản đồ & tu luyện
     let currentIdx = 0;
     const progress = peaksData.map(() => 0);
 
@@ -565,6 +819,240 @@
       camera.updateProjectionMatrix();
       renderer.setSize(container.clientWidth, container.clientHeight);
     });
+
+    /* ===== DỮ LIỆU 30 VẬT PHẨM ===== */
+    const rarityColors = {
+      "Phàm": "#aaa69b",
+      "Hoàng": "#e4bd56",
+      "Huyền": "#65b7ec",
+      "Địa": "#b47be5",
+      "Thiên": "#fff0a5",
+      "Thánh": "#ff9d55"
+    };
+
+    const itemsData = [
+      ["Linh Thảo", "Phàm", "🌿", 10, "Thảo dược phổ thông, hồi phục một chút sinh lực."],
+      ["Hạ Phẩm Linh Thạch", "Phàm", "💎", 20, "Chứa linh khí yếu, dùng để tu luyện."],
+      ["Tụ Khí Đan", "Phàm", "🔴", 30, "Hỗ trợ hấp thu linh khí, tăng tốc độ tu luyện."],
+      ["Thanh Mộc Phù", "Phàm", "📜", 40, "Tạo một lớp mộc linh hộ thể yếu."],
+      ["Thiết Mộc Kiếm", "Phàm", "🗡️", 50, "Kiếm gỗ linh thiết, tăng nhẹ công kích."],
+
+      ["Hoàng Ngọc", "Hoàng", "🟡", 100, "Ngọc thạch chứa hoàng linh khí."],
+      ["Kim Tủy Đan", "Hoàng", "🟠", 150, "Tăng cường thể chất và kinh mạch."],
+      ["Hộ Thân Linh Phù", "Hoàng", "📜", 200, "Tạo lá chắn linh lực trong thời gian ngắn."],
+      ["Xích Viêm Thạch", "Hoàng", "🔥", 250, "Phát ra nhiệt lượng, tăng uy lực hỏa thuật."],
+      ["Kim Cương Thuẫn", "Hoàng", "🛡️", 300, "Linh thuẫn vàng, tăng khả năng phòng ngự."],
+
+      ["Huyền Băng Tủy", "Huyền", "❄️", 500, "Hàn khí bao quanh, giảm tốc đối thủ."],
+      ["Tử Tâm Đan", "Huyền", "🟣", 650, "Tăng độ tinh thuần của linh lực."],
+      ["Huyền Thiết Kiếm", "Huyền", "⚔️", 800, "Kiếm khí xanh lam, tăng sức mạnh kiếm thuật."],
+      ["Ngự Phong Phù", "Huyền", "🌪️", 950, "Tạo luồng gió nâng thân, tăng tốc di chuyển."],
+      ["Linh Hồn Châu", "Huyền", "🔮", 1100, "Phát ra ánh sáng tím, bảo vệ thần thức."],
+
+      ["Địa Tâm Hỏa Tinh", "Địa", "🌋", 2000, "Hỏa diễm địa tâm, tăng uy lực hỏa công."],
+      ["Long Huyết Đan", "Địa", "🐉", 2500, "Long khí bùng phát, cường hóa thân thể."],
+      ["Cửu Chuyển Linh Giáp", "Địa", "🛡️", 3000, "Giáp linh quang chín tầng, giảm sát thương."],
+      ["Trấn Hồn Chung", "Địa", "🔔", 3500, "Chuông đồng phát chấn động thần hồn."],
+      ["Địa Mạch Linh Ngọc", "Địa", "💠", 4000, "Hấp thu địa khí, tăng tốc hồi phục linh lực."],
+
+      ["Cửu Thiên Thần Thạch", "Thiên", "☄️", 8000, "Thần thạch phát sáng, chứa thiên địa tinh hoa."],
+      ["Phượng Hoàng Niết Bàn Đan", "Thiên", "🪶", 10000, "Tạo phượng hoàng hư ảnh, hồi phục mạnh mẽ."],
+      ["Thiên Lôi Kiếm", "Thiên", "⚡", 12000, "Lôi điện quấn quanh kiếm, tăng sát thương."],
+      ["Vạn Linh Tiên Hồ", "Thiên", "🏺", 15000, "Tụ tập linh khí, hỗ trợ hồi phục."],
+      ["Thiên Cơ Bảo Giám", "Thiên", "📖", 18000, "Chiếu sáng thiên cơ, tăng khả năng cảm nhận."],
+
+      ["Hỗn Độn Nguyên Tinh", "Thánh", "🌌", 50000, "Hỗn độn khí xoay chuyển, tăng cường mọi thuộc tính."],
+      ["Bất Diệt Thánh Đan", "Thánh", "🔱", 70000, "Thánh lực bảo vệ, tăng khả năng sinh tồn."],
+      ["Vạn Đạo Thánh Kiếm", "Thánh", "⚔️", 100000, "Kiếm quang vạn đạo, uy áp vạn vật."],
+      ["Luân Hồi Thánh Châu", "Thánh", "☯️", 150000, "Luân hồi quang bao phủ, phục hồi sinh cơ."],
+      ["Sáng Thế Thần Ấn", "Thánh", "👑", 300000, "Thần ấn khai mở thánh quang, áp chế linh bảo."]
+    ];
+
+    let itemFilter = "Tất cả";
+    let itemQuantities = Array(30).fill(1);
+
+    function renderFilters() {
+      const levels = ["Tất cả", "Phàm", "Hoàng", "Huyền", "Địa", "Thiên", "Thánh"];
+      document.getElementById("itemFilters").innerHTML =
+        levels.map(level => `
+          <button class="${itemFilter === level ? 'selected' : ''}"
+            onclick="setItemFilter('${level}')">${level}</button>
+        `).join("");
+    }
+
+    function setItemFilter(level) {
+      itemFilter = level;
+      renderFilters();
+      renderItems();
+    }
+
+    function renderItems() {
+      const grid = document.getElementById("itemGrid");
+      const filtered = itemsData
+        .map((item, index) => ({ item, index }))
+        .filter(x => itemFilter === "Tất cả" || x.item[1] === itemFilter);
+
+      grid.innerHTML = filtered.map(({ item, index }) => `
+        <div class="item-card" style="--rarity:${rarityColors[item[1]]}">
+          <div class="item-icon">${item[2]}</div>
+          <div class="rarity-label">${item[1]} phẩm</div>
+          <h3>${item[0]}</h3>
+          <p>${item[4]}</p>
+          <p class="item-value">Giá trị: ${item[3].toLocaleString("vi-VN")} Linh thạch</p>
+          <p>Số lượng: ${itemQuantities[index]}</p>
+          <button onclick="useItem(${index})" ${itemQuantities[index] <= 0 ? "disabled" : ""}>
+            SỬ DỤNG
+          </button>
+        </div>
+      `).join("");
+    }
+
+    function useItem(index) {
+      if (itemQuantities[index] <= 0) {
+        alert("Vật phẩm đã hết!");
+        return;
+      }
+      const item = itemsData[index];
+      itemQuantities[index]--;
+      renderItems();
+      alert("Đã sử dụng " + item[0] + "!\nHiệu ứng: " + item[4]);
+    }
+
+    /* ===== 10 BỘ CÔNG PHÁP ===== */
+    const techniquesData = [
+      {
+        name: "Toái Thạch Quyền", rank: "Phàm", icon: "👊",
+        damage: 100, element: "Quyền phong",
+        effect: "Một quyền đánh vỡ đá, tạo chấn động nhỏ.",
+        visual: "💥"
+      },
+      {
+        name: "Liệt Phong Đao Pháp", rank: "Phàm", icon: "🗡️",
+        damage: 150, element: "Phong",
+        effect: "Đao khí xé gió, tạo vệt gió sắc bén.",
+        visual: "🌪️"
+      },
+      {
+        name: "Kim Dương Chưởng", rank: "Hoàng", icon: "🔥",
+        damage: 350, element: "Hỏa",
+        effect: "Chưởng lực vàng rực, hỏa diễm bùng nổ.",
+        visual: "🔥"
+      },
+      {
+        name: "Hàn Băng Kiếm Quyết", rank: "Hoàng", icon: "❄️",
+        damage: 400, element: "Băng",
+        effect: "Kiếm khí đóng băng không gian xung quanh.",
+        visual: "❄️"
+      },
+      {
+        name: "Huyền Lôi Chỉ", rank: "Huyền", icon: "⚡",
+        damage: 750, element: "Lôi",
+        effect: "Một chỉ dẫn động lôi điện, đánh thẳng mục tiêu.",
+        visual: "⚡"
+      },
+      {
+        name: "Cửu Ảnh Bộ", rank: "Huyền", icon: "👤",
+        damage: 600, element: "Ảnh",
+        effect: "Chín đạo tàn ảnh xuất hiện, liên tiếp công kích.",
+        visual: "🌑"
+      },
+      {
+        name: "Địa Sát Trấn Sơn Quyết", rank: "Địa", icon: "⛰️",
+        damage: 1500, element: "Địa",
+        effect: "Hư ảnh núi lớn giáng xuống, tạo địa chấn.",
+        visual: "🌋"
+      },
+      {
+        name: "Phần Thiên Kiếm Kinh", rank: "Địa", icon: "🔥",
+        damage: 1800, element: "Hỏa",
+        effect: "Hỏa kiếm khổng lồ chém xuống, thiêu đốt mục tiêu.",
+        visual: "☄️"
+      },
+      {
+        name: "Cửu Thiên Thần Lôi Điển", rank: "Thiên", icon: "🌩️",
+        damage: 3500, element: "Thần lôi",
+        effect: "Chín tầng thần lôi từ trên trời giáng xuống.",
+        visual: "🌩️"
+      },
+      {
+        name: "Hỗn Độn Khai Thiên Kinh", rank: "Thánh", icon: "🌌",
+        damage: 10000, element: "Hỗn độn",
+        effect: "Hỗn độn chi lực hội tụ, khai thiên lập địa.",
+        visual: "🌌"
+      }
+    ];
+
+    let enemyHealth = 10000;
+    const maxEnemyHealth = 10000;
+    let selectedTechnique = -1;
+
+    function renderTechniques() {
+      document.getElementById("techniqueGrid").innerHTML =
+        techniquesData.map((t, i) => `
+          <div class="technique-card" style="--rarity:${rarityColors[t.rank]}">
+            <div class="item-icon">${t.icon}</div>
+            <div class="rarity-label">${t.rank} cấp công pháp</div>
+            <h3>${t.name}</h3>
+            <p><b>Thuộc tính:</b> ${t.element}</p>
+            <p><b>Sát thương:</b> ${t.damage.toLocaleString("vi-VN")}</p>
+            <p>${t.effect}</p>
+            <button onclick="castTechnique(${i})">THI TRIỂN CÔNG PHÁP</button>
+          </div>
+        `).join("");
+    }
+
+    function castTechnique(index) {
+      const t = techniquesData[index];
+      selectedTechnique = index;
+
+      if (enemyHealth <= 0) {
+        document.getElementById("battleLog").innerHTML =
+          "Yêu thú đã bị đánh bại! Hãy bấm Triệu Hồi Yêu Thú Mới.";
+        return;
+      }
+
+      const damage = t.damage;
+      enemyHealth = Math.max(0, enemyHealth - damage);
+
+      const enemy = document.getElementById("enemy");
+      enemy.classList.remove("skill-flash");
+      void enemy.offsetWidth;
+      enemy.classList.add("skill-flash");
+      enemy.style.setProperty("--rarity", rarityColors[t.rank]);
+
+      document.getElementById("enemyHp").style.width =
+        (enemyHealth / maxEnemyHealth * 100) + "%";
+
+      document.getElementById("hpText").innerText =
+        `Sinh lực: ${enemyHealth.toLocaleString("vi-VN")} / ${maxEnemyHealth.toLocaleString("vi-VN")}`;
+
+      document.getElementById("battleLog").innerHTML = `
+        <span style="color:${rarityColors[t.rank]}">
+          ✦ ${t.visual} ${t.name} đã được thi triển!<br>
+          ${t.effect}<br>
+          Sát thương gây ra: ${damage.toLocaleString("vi-VN")}
+        </span>
+        <br>${enemyHealth === 0 ? "🏆 Yêu thú đã bị đánh bại!" : "Yêu thú chịu công kích!"}
+      `;
+    }
+
+    function resetEnemy() {
+      enemyHealth = maxEnemyHealth;
+      document.getElementById("enemyHp").style.width = "100%";
+      document.getElementById("hpText").innerText =
+        `Sinh lực: ${maxEnemyHealth.toLocaleString("vi-VN")} / ${maxEnemyHealth.toLocaleString("vi-VN")}`;
+      document.getElementById("battleLog").innerText =
+        "Yêu thú mới đã xuất hiện!";
+    }
+
+    window.setItemFilter = setItemFilter;
+    window.useItem = useItem;
+    window.castTechnique = castTechnique;
+    window.resetEnemy = resetEnemy;
+
+    renderFilters();
+    renderItems();
+    renderTechniques();
   </script>
 </body>
 </html>
