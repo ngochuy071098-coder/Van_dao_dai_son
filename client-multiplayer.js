@@ -1,11 +1,10 @@
-JavaScript
-const API_URL = "https://van-dao.onrender.com";
+const API_URL = "https://THAY-TEN-WEB-SERVICE.onrender.com";
 
 let mpToken = localStorage.getItem("vd_token") || "";
 let mpSelf = null;
 let mpSocket = null;
 let mpPlayers = [];
-let mpMountainNames = [
+const mpMountainNames = [
   "Phàm Sơn", "Kim Vân Sơn", "Huyền Thiên Sơn", "Tử Tiêu Sơn",
   "Cửu Thiên Sơn", "Vạn Đạo Sơn", "Hỗn Độn Thánh Sơn"
 ];
@@ -42,6 +41,7 @@ function mpEnsureUI() {
       </div>
       <p id="mpMessage" role="status"></p>
     </div>`;
+
   const style = document.createElement("style");
   style.textContent = `
     #mpPanel{margin:28px auto;padding:14px;max-width:1000px;color:#f8e8bd}
@@ -86,6 +86,7 @@ function mpNotice(message) {
   const el = document.getElementById("mpMessage");
   if (el) el.textContent = message;
 }
+
 async function mpAuth(mode) {
   const username = document.getElementById("mpUsername").value.trim();
   const password = document.getElementById("mpPassword").value;
@@ -102,8 +103,11 @@ async function mpAuth(mode) {
     localStorage.setItem("vd_token", mpToken);
     mpSelf = data.player;
     mpConnect();
-  } catch (err) { mpNotice(err.message); }
+  } catch (err) {
+    mpNotice(err.message);
+  }
 }
+
 function mpConnect() {
   if (!window.io) return mpNotice("Không tải được Socket.IO. Hãy kiểm tra kết nối mạng.");
   if (mpSocket) mpSocket.disconnect();
@@ -132,6 +136,7 @@ function mpConnect() {
     if (mpToken) mpNotice("Mất kết nối. Hãy đăng nhập lại nếu chưa tự kết nối.");
   });
 }
+
 function mpRenderPlayers(players) {
   mpPlayers = Array.isArray(players) ? players : [];
   document.getElementById("mpCount").textContent = `${mpPlayers.length}/7`;
@@ -152,6 +157,7 @@ function mpRenderPlayers(players) {
   });
   mpRenderOnMountains();
 }
+
 function mpRenderOnMountains() {
   const mountains = document.querySelectorAll(".mountain");
   if (mountains.length < 7) return;
@@ -172,6 +178,7 @@ function mpRenderOnMountains() {
     });
   });
 }
+
 function mpSendChat() {
   const input = document.getElementById("mpChatInput");
   const message = input.value.trim();
@@ -180,6 +187,7 @@ function mpSendChat() {
   mpSocket.emit("world:chat", { message });
   input.value = "";
 }
+
 function mpAppendChat(data) {
   const log = document.getElementById("mpChatLog");
   const line = document.createElement("div");
@@ -192,6 +200,7 @@ function mpAppendChat(data) {
   log.appendChild(line);
   log.scrollTop = log.scrollHeight;
 }
+
 function mpShowAction(data) {
   const text = {
     greet: "đã gửi lời chào",
@@ -201,6 +210,7 @@ function mpShowAction(data) {
   }[data.action] || "vừa tương tác";
   mpAppendChat({ name: "Hệ thống", message: `${data.fromName} ${text}.` });
 }
+
 function mpLogout() {
   if (mpSocket) mpSocket.disconnect();
   mpSocket = null;
@@ -212,6 +222,7 @@ function mpLogout() {
   mpRenderPlayers([]);
   mpNotice("Đã đăng xuất.");
 }
+
 document.addEventListener("DOMContentLoaded", () => {
   mpEnsureUI();
   if (mpToken) {
@@ -221,17 +232,3 @@ document.addEventListener("DOMContentLoaded", () => {
       .catch(() => { localStorage.removeItem("vd_token"); mpToken = ""; });
   }
 });
-```[cite: 6]
-
----
-
-### 2. Đoạn dán vào cuối `index.html` (ngay trước `</body>`)
-Vì mình không có nội dung đầy đủ `index.html` gốc của bạn nên bạn giữ nguyên toàn bộ code cũ của `index.html`, chỉ dán 2 dòng này vào ngay trước `</body>`[cite: 8]:
-
-```html
-<script src="https://cdn.socket.io/4.8.1/socket.io.min.js"></script>
-<script src="./client-multiplayer.js"></script>
-</body>
-```[cite: 8]
-
-*(Nếu bạn muốn mình chèn thẳng 2 dòng này vào file `index.html` cũ của bạn thì dán
