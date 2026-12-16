@@ -1,4 +1,4 @@
-const API_URL = "https://THAY-TEN-WEB-SERVICE.onrender.com";
+const API_URL = "https://van-dao.onrender.com";
 
 let mpToken = localStorage.getItem("vd_token") || "";
 let mpSelf = null;
