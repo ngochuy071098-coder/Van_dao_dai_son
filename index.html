@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vấn Đạo Đại Sơn - Đào Bảo · Độ Kiếp · Sinh Tử PK</title>
+  <title>Vấn Đạo Đại Sơn - Tầm Bảo · Tiên Vân · Độ Kiếp · Sinh Tử PK</title>
   <style>
     * {
       box-sizing: border-box;
@@ -53,7 +53,7 @@
       border: 1px solid #8d754d;
       border-radius: 16px;
       padding: 16px;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
 
     .stat-box {
@@ -132,7 +132,7 @@
     .stage-3d-wrap {
       position: relative;
       width: 100%;
-      height: 480px;
+      height: 460px;
       border: 1px solid #8d754d;
       border-radius: 20px;
       overflow: hidden;
@@ -159,128 +159,440 @@
       color: #f1d58d;
     }
 
-    /* ===== KHU ĐÀO BẢO & CƯỚP BẢO 3S ===== */
-    .dig-section {
-      margin-top: 32px;
-      padding: 24px;
-      border: 1px solid #8d754d;
+    /* ===== KHU VỰC TẦM BẢO BÍ CẢNH (NHÂN VẬT ĐÀO + HIỆU ỨNG TRỒI BẢO) ===== */
+    .treasure-section {
+      margin: 40px 0;
+      padding: 25px;
+      border: 1px solid #80602c;
       border-radius: 18px;
-      background: linear-gradient(145deg, #211b31, #0b0b16);
+      background: linear-gradient(180deg, #171326, #080b18);
+      color: #f8e7b0;
       text-align: center;
+      overflow: hidden;
     }
 
-    .dig-actions {
+    .treasure-section h2 {
+      color: #f1d58d;
+      font-size: 28px;
+      letter-spacing: 3px;
+      margin-bottom: 8px;
+    }
+
+    .treasure-ground {
+      position: relative;
+      height: 310px;
+      margin: 20px 0;
+      overflow: hidden;
+      border-radius: 16px;
+      border: 1px solid #70512b;
+      background:
+        radial-gradient(ellipse at 50% 100%, #69502d 0%, #28213a 42%, transparent 75%),
+        linear-gradient(#111a35, #171126 75%, #34251d);
+    }
+
+    .treasure-ground::before {
+      content: "";
+      position: absolute;
+      left: -10%;
+      right: -10%;
+      bottom: -75px;
+      height: 160px;
+      border-radius: 50%;
+      background: linear-gradient(#66502e, #211b20);
+      box-shadow: 0 -10px 35px #d69a3c33;
+    }
+
+    .public-banner {
+      position: absolute;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 6;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(14, 12, 24, 0.85);
+      border: 1px solid #9c793e;
+      font-size: 12px;
+      color: #ffe7a1;
+      white-space: nowrap;
+    }
+
+    .dig-hole {
+      position: absolute;
+      z-index: 2;
+      width: 130px;
+      height: 35px;
+      left: 50%;
+      bottom: 40px;
+      transform: translateX(-50%);
+      border-radius: 50%;
+      background: #100c12;
+      box-shadow: 0 0 20px #000;
+    }
+
+    /* Nhân vật đứng đào bảo bên cạnh hố */
+    .digger-character {
+      position: absolute;
+      z-index: 4;
+      left: calc(50% - 105px);
+      bottom: 48px;
+      font-size: 62px;
+      filter: drop-shadow(0 0 12px #d8c3ff66);
+      transition: transform 0.2s;
+    }
+
+    .digging .digger-character {
+      animation: minerBody 0.45s ease-in-out 5;
+    }
+
+    @keyframes minerBody {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(5px) rotate(10deg); }
+    }
+
+    .dig-shovel {
+      position: absolute;
+      z-index: 4;
+      left: calc(50% + 55px);
+      bottom: 65px;
+      font-size: 55px;
+      transform-origin: 20% 90%;
+    }
+
+    .digging .dig-shovel {
+      animation: shovelDig 0.45s ease-in-out 5;
+    }
+
+    @keyframes shovelDig {
+      0%, 100% { transform: rotate(-25deg) translateY(0); }
+      50% { transform: rotate(35deg) translateY(12px); }
+    }
+
+    .treasure-drop {
+      position: absolute;
+      z-index: 5;
+      left: 50%;
+      bottom: 45px;
+      transform: translate(-50%, 80px) scale(0.2);
+      opacity: 0;
+      font-size: 68px;
+      filter: drop-shadow(0 0 15px #ffd76a);
+    }
+
+    .treasure-drop.appear {
+      animation: treasureRise 1.2s ease-out forwards;
+    }
+
+    @keyframes treasureRise {
+      0% { opacity: 0; transform: translate(-50%, 80px) scale(0.2) rotate(-30deg); }
+      60% { opacity: 1; transform: translate(-50%, -105px) scale(1.38) rotate(15deg); }
+      100% { opacity: 1; transform: translate(-50%, -85px) scale(1.08); }
+    }
+
+    .treasure-drop-tag {
+      position: absolute;
+      z-index: 6;
+      left: 50%;
+      bottom: 185px;
+      transform: translateX(-50%);
+      padding: 5px 14px;
+      border-radius: 12px;
+      background: rgba(16, 13, 28, 0.92);
+      border: 1px solid #ffd76a;
+      font-size: 13px;
+      font-weight: bold;
+      color: #ffe89e;
+      opacity: 0;
+      transition: opacity 0.3s;
+      white-space: nowrap;
+    }
+
+    .treasure-drop-tag.show {
+      opacity: 1;
+    }
+
+    .treasure-rays {
+      position: absolute;
+      z-index: 3;
+      width: 170px;
+      height: 170px;
+      left: 50%;
+      bottom: 10px;
+      transform: translateX(-50%);
+      border-radius: 50%;
+      opacity: 0;
+      background: radial-gradient(circle, #ffe78c77, #ffd34a22 45%, transparent 70%);
+    }
+
+    .treasure-rays.appear {
+      animation: treasureGlow 1.5s ease-in-out infinite alternate;
+    }
+
+    @keyframes treasureGlow {
+      from { opacity: 0.25; transform: translateX(-50%) scale(0.7); }
+      to { opacity: 1; transform: translateX(-50%) scale(1.25); }
+    }
+
+    .treasure-result {
+      min-height: 55px;
+      margin: 12px auto;
+      color: #ffe5a0;
+      font-weight: bold;
+      line-height: 1.7;
+    }
+
+    .dig-controls-row {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
       gap: 12px;
-      margin: 16px 0;
+      margin: 12px 0 18px;
     }
 
-    .dig-btn {
-      padding: 13px 22px;
-      border-radius: 10px;
-      border: 0;
+    .dig-button {
+      padding: 12px 26px;
+      border: 1px solid #f1c66b;
+      border-radius: 30px;
+      color: #251606;
+      background: linear-gradient(135deg, #ffe7a0, #c58a2d);
       font-weight: bold;
       cursor: pointer;
-      background: linear-gradient(90deg, #c69c50, #f3df9e);
-      color: #1b1422;
-      font-size: 14px;
+      box-shadow: 0 0 18px #d99d3c55;
     }
 
-    .rob-btn {
-      padding: 13px 20px;
-      border-radius: 10px;
+    .dig-button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .rob-button {
+      padding: 12px 22px;
       border: 1px solid #ff7b7b;
+      border-radius: 30px;
+      color: #ffd6d6;
+      background: linear-gradient(135deg, #5e1726, #2c0b13);
       font-weight: bold;
       cursor: pointer;
-      background: #3a1420;
-      color: #ffd1d1;
-      font-size: 14px;
     }
 
-    .rob-btn:disabled {
+    .rob-button:disabled {
       opacity: 0.4;
       cursor: not-allowed;
     }
 
-    .liar-btn {
-      padding: 13px 22px;
-      border-radius: 10px;
+    .liar-button {
+      padding: 12px 22px;
       border: 1px solid #ff4d4d;
+      border-radius: 30px;
+      color: #fff3b0;
+      background: linear-gradient(135deg, #b81d2e, #660c18);
       font-weight: bold;
       cursor: pointer;
-      background: linear-gradient(90deg, #7a1122, #d92638);
-      color: #fff3b0;
-      font-size: 14px;
     }
 
-    .liar-btn:disabled {
+    .liar-button:disabled {
       opacity: 0.4;
       cursor: not-allowed;
     }
 
-    .countdown-box {
-      margin: 12px auto 0;
-      max-width: 540px;
-      padding: 12px 16px;
-      border-radius: 12px;
-      background: #141222;
-      border: 1px solid #67553b;
-      color: #f4d98a;
-      font-size: 14px;
-      line-height: 1.6;
+    .treasure-inventory {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 15px;
     }
 
-    /* ===== BẢN ĐỒ THẤT ĐẠI TIÊN SƠN ===== */
-    .map-section {
-      margin-top: 32px;
+    .treasure-count {
+      padding: 8px 12px;
+      border: 1px solid #80602c;
+      border-radius: 10px;
+      background: #ffffff0b;
+      font-size: 13px;
+    }
+
+    /* ===== TIÊN NHÂN NGỒI MÂY TU LUYỆN ===== */
+    .cloud-cultivation {
+      margin: 40px 0;
       padding: 25px 15px;
-      border: 1px solid #8d754d;
-      border-radius: 20px;
-      background: linear-gradient(#17172a, #090a14);
       overflow: hidden;
+      border: 1px solid #6c65a5;
+      border-radius: 20px;
+      color: #e9e8ff;
+      text-align: center;
+      background:
+        radial-gradient(ellipse at 50% 0%, #6255a955, transparent 55%),
+        linear-gradient(#101c3b, #17102c 75%, #090c1a);
     }
 
-    .map-title {
-      text-align: center;
+    .cloud-cultivation h2 {
       color: #f1d58d;
       font-size: 28px;
-      letter-spacing: 4px;
+      letter-spacing: 3px;
+      margin-bottom: 8px;
     }
 
-    .map-subtitle {
-      text-align: center;
-      color: #aaa0b8;
-      margin: 8px 0 24px;
+    .cloud-world {
+      position: relative;
+      height: 440px;
+      margin-top: 18px;
+      overflow: hidden;
+      border-radius: 16px;
+      background:
+        radial-gradient(circle at 20% 20%, #fff8cf66 0 2px, transparent 3px),
+        radial-gradient(circle at 75% 30%, #fff8cf77 0 2px, transparent 3px),
+        radial-gradient(circle at 50% 15%, #8f9dff55 0 2px, transparent 3px),
+        linear-gradient(#101a40, #28234f 65%, #11152c);
     }
 
-    .peak-tabs {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 12px;
-      margin-bottom: 20px;
+    .cloud-star {
+      position: absolute;
+      color: #fff4bb;
+      animation: starTwinkle 2s infinite alternate;
     }
 
-    .peak-card {
-      background: linear-gradient(145deg, #272238, #11111d);
-      border: 1px solid #78613d;
+    @keyframes starTwinkle {
+      from { opacity: 0.25; transform: scale(0.7); }
+      to { opacity: 1; transform: scale(1.3); }
+    }
+
+    .cloud-master {
+      position: absolute;
+      width: 180px;
+      height: 145px;
+      z-index: 2;
+      animation: cloudFloat 4s ease-in-out infinite;
+    }
+
+    .cloud-master:nth-child(2) { animation-delay: -1s; }
+    .cloud-master:nth-child(3) { animation-delay: -2s; }
+    .cloud-master:nth-child(4) { animation-delay: -3s; }
+
+    @keyframes cloudFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+
+    .cloud-seat {
+      position: absolute;
+      left: 5px;
+      right: 5px;
+      bottom: 5px;
+      height: 48px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse, #ffffff 0%, #c4d8ff 45%, #7288c8 75%, transparent 100%);
+      box-shadow: 0 0 28px #9bcaff99;
+    }
+
+    .cloud-seat::before,
+    .cloud-seat::after {
+      content: "";
+      position: absolute;
+      bottom: 10px;
+      width: 75px;
+      height: 55px;
+      border-radius: 50%;
+      background: linear-gradient(#fff, #b4c9f2);
+    }
+
+    .cloud-seat::before { left: 20px; }
+    .cloud-seat::after { right: 20px; }
+
+    .cloud-person {
+      position: absolute;
+      z-index: 3;
+      left: 50%;
+      bottom: 35px;
+      transform: translateX(-50%);
+      font-size: 65px;
+      filter: drop-shadow(0 0 12px #d8e6ff);
+    }
+
+    .cloud-aura {
+      position: absolute;
+      z-index: 1;
+      left: 50%;
+      top: 0;
+      width: 105px;
+      height: 105px;
+      transform: translateX(-50%);
+      border: 2px solid #e4d9ff77;
+      border-radius: 50%;
+      box-shadow: 0 0 25px #a68aff88, inset 0 0 25px #a68aff55;
+      animation: auraPulse 3s ease-in-out infinite;
+    }
+
+    @keyframes auraPulse {
+      0%, 100% { transform: translateX(-50%) scale(0.8); opacity: 0.35; }
+      50% { transform: translateX(-50%) scale(1.15); opacity: 1; }
+    }
+
+    .cloud-label {
+      position: absolute;
+      top: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 5;
+      white-space: nowrap;
+      padding: 4px 9px;
       border-radius: 12px;
-      padding: 14px 12px;
-      text-align: center;
+      background: #17142acc;
+      border: 1px solid #bba6ff88;
+      font-size: 12px;
+      color: #ffe7a1;
+    }
+
+    .cloud-release {
+      position: absolute;
+      z-index: 10;
+      top: 95px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 32px;
+      pointer-events: none;
+      animation: cloudTreasureFall 2.5s ease-in forwards;
+      filter: drop-shadow(0 0 12px gold);
+    }
+
+    @keyframes cloudTreasureFall {
+      0% { opacity: 0; transform: translate(-50%, -10px) rotate(0); }
+      15% { opacity: 1; }
+      85% { opacity: 1; }
+      100% { opacity: 0; transform: translate(-50%, 280px) rotate(240deg); }
+    }
+
+    .cloud-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin: 18px 0;
+    }
+
+    .cloud-controls button {
+      padding: 10px 18px;
+      border: 1px solid #a995e8;
+      border-radius: 25px;
+      color: #fff1c1;
+      background: linear-gradient(135deg, #493c83, #211b48);
       cursor: pointer;
-      transition: 0.3s;
+      font-weight: bold;
     }
 
-    .peak-card.active {
-      border-color: var(--cloud);
-      box-shadow: 0 0 20px var(--cloud);
-      background: linear-gradient(145deg, #322b47, #171525);
+    .cloud-drop-log {
+      min-height: 45px;
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 12px;
+      background: #ffffff0b;
+      color: #ffe8aa;
+      line-height: 1.8;
     }
 
-    .peak-card .num { font-size: 12px; color: #c5b58e; margin-bottom: 4px; }
-    .peak-card .m-name { color: var(--cloud); font-weight: bold; font-size: 15px; margin-bottom: 4px; }
-    .peak-card .m-robe { font-size: 12px; color: #dcd3c0; }
+    @media (max-width: 600px) {
+      .cloud-world { height: 510px; }
+      .cloud-master { transform: scale(0.82); }
+    }
 
     /* ===== ĐỘ KIẾP ĐÀI ===== */
     .tribulation {
@@ -442,12 +754,7 @@
       justify-content: space-between;
     }
 
-    .item-icon {
-      font-size: 34px;
-      margin-bottom: 8px;
-      filter: drop-shadow(0 0 8px var(--rarity));
-    }
-
+    .item-icon { font-size: 34px; margin-bottom: 8px; filter: drop-shadow(0 0 8px var(--rarity)); }
     .rarity-label { color: var(--rarity); font-size: 12px; font-weight: bold; }
     .item-card h3, .technique-card h3 { color: var(--rarity); font-size: 15px; margin: 6px 0; }
     .item-card p, .technique-card p { color: #c5b9a5; font-size: 12px; line-height: 1.5; margin: 4px 0; }
@@ -592,7 +899,7 @@
 <body>
   <header>
     <h1>VẤN ĐẠO ĐẠI SƠN</h1>
-    <p>ĐÀO BẢO TRANH ĐOẠT · ĐỘ KIẾP THÀNH TIÊN · SINH TỬ QUYẾT ĐẤU</p>
+    <p>TẦM BẢO BÍ CẢNH · TIÊN VÂN ĐẠO TRƯỜNG · ĐỘ KIẾP · SINH TỬ PK</p>
   </header>
 
   <main class="container">
@@ -640,33 +947,92 @@
       <div id="canvas3d"></div>
     </div>
 
-    <!-- KHU ĐÀO BẢO, 3S CƯỚP BẢO & TRỪNG PHẠT -->
-    <section class="dig-section">
-      <h2 class="section-heading">⛏️ ĐÀO BẢO &amp; TRỪNG PHẠT</h2>
-      <p class="section-description">
-        Xác suất bảo vật từ thấp đến cao · Đào trúng có 3s cho tu sĩ cấp cao hơn cướp · Bị cướp quá 3 lần mở "Lão tử liều với ngươi"
-      </p>
+    <!-- KHU VỰC TẦM BẢO BÍ CẢNH (NHÂN VẬT ĐÀO + HIỆU ỨNG TRỒI BẢO) -->
+    <section class="treasure-section">
+      <h2>⛏️ Tầm Bảo Bí Cảnh</h2>
+      <p>Đào sâu vào linh mạch · Bảo vật trồi lên cho toàn bộ tu sĩ chiêm ngưỡng · 3s cướp bảo</p>
 
-      <div class="dig-actions">
-        <button class="dig-btn" onclick="digTreasure()">⛏️ ĐÀO BẢO (+EXP)</button>
-        <button class="rob-btn" id="robBtn" onclick="robByHigherCultivator()" disabled>
-          🗡️ TU SĨ CẤP CAO CƯỚP BẢO (3s)
+      <div class="treasure-ground" id="treasureGround">
+        <div class="public-banner" id="publicBanner">👁️ Toàn bộ tu sĩ xung quanh đang quan sát khu tầm bảo</div>
+        <div class="treasure-rays" id="treasureRays"></div>
+        <div class="dig-hole"></div>
+        <div class="digger-character" id="diggerCharacter">🧘‍♂️</div>
+        <div class="dig-shovel" id="digShovel">⛏️</div>
+        <div class="treasure-drop" id="treasureDrop">💎</div>
+        <div class="treasure-drop-tag" id="treasureDropTag">Bảo vật xuất thế!</div>
+      </div>
+
+      <div class="treasure-result" id="treasureResult">
+        Chưa phát hiện bảo vật. Hãy bấm <b>Bắt đầu đào bảo</b>!
+      </div>
+
+      <div class="dig-controls-row">
+        <button class="dig-button" id="digButton" onclick="digForTreasure()">
+          ⛏️ Bắt đầu đào bảo (+EXP)
         </button>
-        <button class="liar-btn" id="liarBtn" onclick="activateLiarPK()" disabled>
-          🔥 LÃO TỬ LIỀU VỚI NGƯƠI (BẬT PK)
+        <button class="rob-button" id="robBtn" onclick="robByHigherCultivator()" disabled>
+          🗡️ Tu sĩ cấp cao cướp bảo (3s)
+        </button>
+        <button class="liar-button" id="liarBtn" onclick="activateLiarPK()" disabled>
+          🔥 Lão tử liều với ngươi (Bật PK)
         </button>
       </div>
 
-      <div class="countdown-box" id="digLog">
-        Chưa có bảo vật nào vừa được đào lên. Bấm <b>ĐÀO BẢO</b> để bắt đầu!
+      <h3>🎒 Bảo vật thu được</h3>
+      <div class="treasure-inventory" id="treasureInventory">
+        <div class="treasure-count">Chưa có bảo vật</div>
       </div>
     </section>
 
-    <!-- BẢN ĐỒ THẤT ĐẠI TIÊN SƠN -->
-    <section class="map-section">
-      <h2 class="map-title">BẢN ĐỒ THẤT ĐẠI TIÊN SƠN</h2>
-      <p class="map-subtitle">Khi PK nổ ra, toàn bộ tu sĩ trên 7 đỉnh núi sẽ tập trung ánh nhìn về hai người quyết đấu</p>
-      <div class="peak-tabs" id="peakTabs"></div>
+    <!-- THIÊN KHÔNG TU LUYỆN ĐẠO TRƯỜNG (TIÊN NHÂN NGỒI MÂY THẢ BẢO VẬT) -->
+    <section class="cloud-cultivation">
+      <h2>☁️ Thiên Không Tu Luyện Đạo Trường</h2>
+      <p>Các vị tiên nhân ngự trên linh vân, hấp thu thiên địa linh khí và ban phát cơ duyên.</p>
+
+      <div class="cloud-world" id="cloudWorld">
+        <span class="cloud-star" style="top:12%;left:12%">✦</span>
+        <span class="cloud-star" style="top:35%;left:85%">✧</span>
+        <span class="cloud-star" style="top:72%;left:18%">✦</span>
+        <span class="cloud-star" style="top:65%;left:70%">✧</span>
+        <span class="cloud-star" style="top:18%;left:55%">✦</span>
+
+        <div class="cloud-master" style="left:5%;top:65px">
+          <div class="cloud-label">Thanh Vân Chân Nhân</div>
+          <div class="cloud-aura"></div>
+          <div class="cloud-person">🧘🏻</div>
+          <div class="cloud-seat"></div>
+        </div>
+
+        <div class="cloud-master" style="left:30%;top:185px">
+          <div class="cloud-label">Tử Hà Tiên Tử</div>
+          <div class="cloud-aura"></div>
+          <div class="cloud-person">🧘🏻‍♀️</div>
+          <div class="cloud-seat"></div>
+        </div>
+
+        <div class="cloud-master" style="right:5%;top:65px">
+          <div class="cloud-label">Huyền Thiên Lão Tổ</div>
+          <div class="cloud-aura"></div>
+          <div class="cloud-person">🧙🏻</div>
+          <div class="cloud-seat"></div>
+        </div>
+
+        <div class="cloud-master" style="right:30%;top:185px">
+          <div class="cloud-label">Vạn Kiếm Tiên Tôn</div>
+          <div class="cloud-aura"></div>
+          <div class="cloud-person">🧙🏻‍♂️</div>
+          <div class="cloud-seat"></div>
+        </div>
+      </div>
+
+      <div class="cloud-controls">
+        <button onclick="releaseCloudTreasure()">✨ Thả Đào Bảo</button>
+        <button onclick="toggleCloudAuto()" id="cloudAutoButton">🔄 Bật tự động thả</button>
+      </div>
+
+      <div class="cloud-drop-log" id="cloudDropLog">
+        Các vị tiên nhân đang tĩnh tọa tu luyện...
+      </div>
     </section>
 
     <!-- ĐỘ KIẾP ĐÀI -->
@@ -705,7 +1071,7 @@
     <!-- VẠN BẢO CÁC -->
     <section class="inventory-section">
       <h2 class="section-heading">VẠN BẢO CÁC</h2>
-      <p class="section-description">Ba mươi kỳ trân dị bảo · Xác suất đào từ thấp đến cao theo phẩm cấp</p>
+      <p class="section-description">Ba mươi kỳ trân dị bảo · Sáu đại phẩm cấp</p>
       <div class="filter-bar" id="itemFilters"></div>
       <div class="item-grid" id="itemGrid"></div>
     </section>
@@ -899,22 +1265,8 @@
     });
 
     let pkModeActive = false;
-    let selectedPeak = 0;
-
-    const tabsEl = document.getElementById('peakTabs');
-    peaksData.forEach((d, i) => {
-      const c = document.createElement('div');
-      c.className = 'peak-card' + (i === 0 ? ' active' : '');
-      c.style.setProperty('--cloud', d.cloud);
-      c.innerHTML = `<div class="num">Đỉnh ${i + 1}</div><div class="m-name">${d.name}</div><div class="m-robe">${d.outfit}</div>`;
-      c.onclick = () => {
-        selectedPeak = i;
-        Array.from(tabsEl.children).forEach((el, idx) => el.classList.toggle('active', idx === i));
-      };
-      tabsEl.appendChild(c);
-    });
-
     let camAngle = 0;
+
     function animate() {
       requestAnimationFrame(animate);
       const t = Date.now() * 0.002;
@@ -922,7 +1274,6 @@
         pk.cloud.position.y = pk.h + 0.45 + Math.sin(t * 0.8 + idx) * 0.12;
         pk.cloud.rotation.y += 0.0025;
         pk.cult.position.y = pk.h + 0.92 + Math.sin(t * 1.1 + idx) * 0.09;
-        // Khi PK mở, mọi tu sĩ hướng sự chú ý về sân đấu trung tâm
         if (pkModeActive) {
           pk.cult.lookAt(0, pk.cult.position.y, 0);
         }
@@ -936,18 +1287,13 @@
     }
     animate();
 
-    /* ===== TRẠNG THÁI NGƯỜI CHƠI & ADMIN HACK ===== */
+    /* ===== TRẠNG THÁI CHUNG ===== */
     let level = 1;
     let exp = 0;
     let maxExp = 100;
     let spiritStones = 100;
     let robbedCount = 0;
-    let pendingTreasureIndex = null;
-    let robTimer = null;
-    let robSecondsLeft = 0;
     let readyForTribulation = false;
-    let tribStep = 0;
-
     let hackTribSuccess = false;
     let hackGodMode = false;
 
@@ -961,23 +1307,8 @@
     };
 
     const rarityRankOrder = {
-      "Phàm": 1,
-      "Hoàng": 2,
-      "Huyền": 3,
-      "Địa": 4,
-      "Thiên": 5,
-      "Thánh": 6
+      "Phàm": 1, "Hoàng": 2, "Huyền": 3, "Địa": 4, "Thiên": 5, "Thánh": 6
     };
-
-    // Xác suất từ thấp đến cao theo thứ tự phẩm cấp (tổng = 100)
-    const rarityDropWeights = [
-      { rarity: "Phàm", weight: 36, expGain: 25 },
-      { rarity: "Hoàng", weight: 26, expGain: 45 },
-      { rarity: "Huyền", weight: 18, expGain: 75 },
-      { rarity: "Địa", weight: 11, expGain: 120 },
-      { rarity: "Thiên", weight: 6, expGain: 200 },
-      { rarity: "Thánh", weight: 3, expGain: 350 }
-    ];
 
     const itemsData = [
       ["Linh Thảo", "Phàm", "🌿", 10, "Thảo dược phổ thông, hồi phục 600 HP."],
@@ -1025,7 +1356,6 @@
     }
 
     function getTribFailRate() {
-      // Khởi đầu 20% thất bại (80% thành công), tăng dần theo cấp (tối đa 75%)
       return Math.min(75, 15 + level * 5);
     }
 
@@ -1036,125 +1366,264 @@
       document.getElementById("spiritStoneText").textContent = spiritStones.toLocaleString("vi-VN");
       document.getElementById("robCountText").textContent = `${robbedCount} / 3 lần`;
       document.getElementById("pkStatusText").textContent = pkModeActive ? "🔥 ĐANG SINH TỬ PK" : "Bình thường";
-
-      const canLiar = robbedCount > 3 && !pkModeActive;
-      document.getElementById("liarBtn").disabled = !canLiar;
+      document.getElementById("liarBtn").disabled = !(robbedCount > 3 && !pkModeActive);
 
       const failRate = getTribFailRate();
       document.getElementById("tribulationCount").textContent =
         `Cấp hiện tại: ${level} · Tỷ lệ thất bại: ${failRate}% | Thành công: ${100 - failRate}%`;
     }
 
-    /* ===== 1. ĐÀO BẢO (3S CƯỚP BẢO) & 3. TRỪNG PHẠT ===== */
-    function pickWeightedRarity() {
-      const r = Math.random() * 100;
-      let acc = 0;
-      for (const entry of rarityDropWeights) {
-        acc += entry.weight;
-        if (r <= acc) return entry;
+    /* ===== HỆ THỐNG TẦM BẢO BÍ CẢNH + HIỆU ỨNG TRỒI BẢO + 3S CƯỚP BẢO ===== */
+    const treasurePool = [
+      { name: "Linh Thảo", rank: "Phàm phẩm", baseRank: "Phàm", icon: "🌿", chance: 35, color: "#b8c5b0", exp: 25, val: 10 },
+      { name: "Hạ Phẩm Linh Thạch", rank: "Phàm phẩm", baseRank: "Phàm", icon: "💠", chance: 25, color: "#b8c5b0", exp: 30, val: 20 },
+      { name: "Tụ Khí Đan", rank: "Hoàng phẩm", baseRank: "Hoàng", icon: "🔮", chance: 18, color: "#f3ce68", exp: 50, val: 30 },
+      { name: "Huyền Băng Tủy", rank: "Huyền phẩm", baseRank: "Huyền", icon: "❄️", chance: 10, color: "#75cfff", exp: 80, val: 500 },
+      { name: "Địa Tâm Hỏa Tinh", rank: "Địa phẩm", baseRank: "Địa", icon: "🔥", chance: 6, color: "#c18bff", exp: 130, val: 2000 },
+      { name: "Cửu Thiên Thần Thạch", rank: "Thiên phẩm", baseRank: "Thiên", icon: "🌟", chance: 4, color: "#ffe28a", exp: 210, val: 8000 },
+      { name: "Hỗn Độn Nguyên Tinh", rank: "Thánh phẩm", baseRank: "Thánh", icon: "☯️", chance: 2, color: "#ff7777", exp: 350, val: 50000 }
+    ];
+
+    const foundTreasures = {};
+    let isDigging = false;
+    let pendingTreasure = null;
+    let robCountdownTimer = null;
+    let robTimeLeft = 0;
+
+    function getRandomTreasure() {
+      const total = treasurePool.reduce((sum, item) => sum + item.chance, 0);
+      let roll = Math.random() * total;
+      for (const item of treasurePool) {
+        roll -= item.chance;
+        if (roll <= 0) return item;
       }
-      return rarityDropWeights[0];
+      return treasurePool[0];
     }
 
-    function digTreasure() {
-      if (pendingTreasureIndex !== null) {
-        document.getElementById("digLog").innerHTML =
-          "⏳ Đang trong thời gian 3s tranh đoạt bảo vật vừa đào lên!";
-        return;
+    function syncTreasureToBag(treasure) {
+      foundTreasures[treasure.name] = (foundTreasures[treasure.name] || 0) + 1;
+      const idx = itemsData.findIndex(x => x[0] === treasure.name);
+      if (idx !== -1) {
+        itemQuantities[idx]++;
+        renderItems();
+        refreshDuelItemSelect();
       }
+      renderTreasureInventory();
+    }
 
-      const tier = pickWeightedRarity();
-      const pool = itemsData
-        .map((it, idx) => ({ it, idx }))
-        .filter(x => x.it[1] === tier.rarity);
-      const chosen = pool[Math.floor(Math.random() * pool.length)];
+    function digForTreasure() {
+      if (isDigging || pendingTreasure !== null) return;
+      isDigging = true;
 
-      pendingTreasureIndex = chosen.idx;
-      exp += tier.expGain;
-      spiritStones += chosen.it[3];
+      const ground = document.getElementById("treasureGround");
+      const digger = document.getElementById("diggerCharacter");
+      const drop = document.getElementById("treasureDrop");
+      const dropTag = document.getElementById("treasureDropTag");
+      const rays = document.getElementById("treasureRays");
+      const result = document.getElementById("treasureResult");
+      const button = document.getElementById("digButton");
+      const publicBanner = document.getElementById("publicBanner");
 
-      if (exp >= maxExp) {
-        readyForTribulation = true;
-        document.getElementById("tribulationStatus").innerHTML =
-          `⚡ Đã tích lũy đủ EXP (${exp}/${maxExp}) để đột phá lên <b>Cấp ${level + 1}</b>! Hãy bấm <b>KÍCH HOẠT THIÊN KIẾP</b>.`;
-      }
+      button.disabled = true;
+      digger.textContent = "🧑‍🌾";
+      publicBanner.textContent = "⛏️ Nhân vật đang đào linh mạch, mọi người đang chăm chú theo dõi...";
+      result.textContent = "Đang vận công vung cuốc đào bảo...";
 
-      robSecondsLeft = 3;
-      document.getElementById("robBtn").disabled = false;
-      document.getElementById("digLog").innerHTML = `
-        💎 Đào được <b>${chosen.it[0]}</b> (<i>${chosen.it[1]} phẩm</i>, giá trị ${chosen.it[3].toLocaleString("vi-VN")} Linh thạch) · +${tier.expGain} EXP!<br>
-        ⏳ Còn <b>3.0s</b> để tu sĩ cấp cao hơn cướp! Nếu không bị cướp kịp, bảo vật sẽ vào túi của bạn.
-      `;
+      ground.classList.add("digging");
+      drop.classList.remove("appear");
+      rays.classList.remove("appear");
+      dropTag.classList.remove("show");
 
-      clearInterval(robTimer);
-      robTimer = setInterval(() => {
-        robSecondsLeft -= 0.5;
-        if (robSecondsLeft > 0) {
-          document.getElementById("digLog").innerHTML = `
-            💎 Bảo vật <b>${chosen.it[0]}</b> (${chosen.it[1]} phẩm) đang chờ nhận — Tu sĩ cấp cao có thể cướp trong <b>${robSecondsLeft.toFixed(1)}s</b>!
-          `;
-        } else {
-          clearInterval(robTimer);
-          robTimer = null;
-          document.getElementById("robBtn").disabled = true;
-          if (pendingTreasureIndex !== null) {
-            itemQuantities[pendingTreasureIndex]++;
-            const itemName = itemsData[pendingTreasureIndex][0];
-            pendingTreasureIndex = null;
-            renderItems();
-            refreshDuelItemSelect();
-            updateStatusUI();
-            document.getElementById("digLog").innerHTML = `
-              ✅ Hết 3s không ai cướp kịp! <b>${itemName}</b> đã an toàn vào túi đồ của bạn.
-            `;
-          }
+      setTimeout(() => {
+        ground.classList.remove("digging");
+        digger.textContent = "🧘‍♂️";
+
+        const treasure = getRandomTreasure();
+        pendingTreasure = treasure;
+
+        // Hiển thị bảo vật trồi lên kèm hào quang cho mọi người cùng xem
+        drop.textContent = treasure.icon;
+        drop.style.filter = `drop-shadow(0 0 22px ${treasure.color})`;
+        drop.classList.remove("appear");
+        rays.classList.add("appear");
+        void drop.offsetWidth;
+        drop.classList.add("appear");
+
+        dropTag.innerHTML = `${treasure.icon} ${treasure.name} (${treasure.rank})`;
+        dropTag.style.borderColor = treasure.color;
+        dropTag.style.color = treasure.color;
+        dropTag.classList.add("show");
+
+        publicBanner.innerHTML = `✨ Bảo vật <b style="color:${treasure.color}">${treasure.name}</b> đã hiện thế trước mắt toàn thể tu sĩ!`;
+
+        exp += treasure.exp;
+        spiritStones += treasure.val;
+        if (exp >= maxExp) {
+          readyForTribulation = true;
+          document.getElementById("tribulationStatus").innerHTML =
+            `⚡ Đã tích lũy đủ EXP (${exp}/${maxExp}) để đột phá lên <b>Cấp ${level + 1}</b>!`;
         }
-      }, 500);
+        updateStatusUI();
 
-      updateStatusUI();
+        // Đếm ngược 3s cho tu sĩ cấp cao hơn cướp
+        robTimeLeft = 3.0;
+        document.getElementById("robBtn").disabled = false;
+        result.innerHTML =
+          `🎉 Đào được <span style="color:${treasure.color}">${treasure.icon} ${treasure.name}</span> (${treasure.rank} · +${treasure.exp} EXP)<br>` +
+          `⏳ Còn <b>3.0s</b> để tu sĩ cấp cao hơn cướp bảo!`;
+
+        clearInterval(robCountdownTimer);
+        robCountdownTimer = setInterval(() => {
+          robTimeLeft -= 0.5;
+          if (robTimeLeft > 0 && pendingTreasure) {
+            result.innerHTML =
+              `🎉 Bảo vật <span style="color:${treasure.color}">${treasure.icon} ${treasure.name}</span> đang tỏa sáng giữa trời!<br>` +
+              `⏳ Thời gian cướp bảo còn lại: <b>${robTimeLeft.toFixed(1)}s</b>`;
+          } else {
+            clearInterval(robCountdownTimer);
+            robCountdownTimer = null;
+            document.getElementById("robBtn").disabled = true;
+
+            if (pendingTreasure) {
+              const secured = pendingTreasure;
+              pendingTreasure = null;
+              syncTreasureToBag(secured);
+              result.innerHTML =
+                `✅ Hết 3s không ai cướp kịp! <span style="color:${secured.color}">${secured.icon} ${secured.name}</span> đã thu vào túi đồ!`;
+            }
+
+            setTimeout(() => {
+              rays.classList.remove("appear");
+              dropTag.classList.remove("show");
+              button.disabled = false;
+              isDigging = false;
+            }, 600);
+          }
+        }, 500);
+      }, 2300);
     }
 
     function robByHigherCultivator() {
-      if (pendingTreasureIndex === null) return;
-      clearInterval(robTimer);
-      robTimer = null;
-      document.getElementById("robBtn").disabled = true;
+      if (!pendingTreasure) return;
+      clearInterval(robCountdownTimer);
+      robCountdownTimer = null;
 
-      const stolenName = itemsData[pendingTreasureIndex][0];
-      pendingTreasureIndex = null;
+      const stolen = pendingTreasure;
+      pendingTreasure = null;
       robbedCount++;
 
-      let msg = `⚔️ Một tu sĩ cấp cao hơn đã lao tới cướp mất <b>${stolenName}</b>! (Bị cướp lần thứ <b>${robbedCount}</b>)`;
+      document.getElementById("robBtn").disabled = true;
+      document.getElementById("treasureRays").classList.remove("appear");
+      document.getElementById("treasureDropTag").classList.remove("show");
+      document.getElementById("digButton").disabled = false;
+      isDigging = false;
+
+      let msg = `⚔️ Tu sĩ cấp cao hơn đã lao tới cướp mất <span style="color:${stolen.color}">${stolen.icon} ${stolen.name}</span>! (Bị cướp <b>${robbedCount}</b> lần)`;
       if (robbedCount > 3) {
-        msg += `<br>💢 Bạn đã bị cướp quá 3 lần! Tính năng <b>"LÃO TỬ LIỀU VỚI NGƯƠI"</b> đã sẵn sàng!`;
+        msg += `<br>💢 Đã bị cướp quá 3 lần! Nút <b>"Lão tử liều với ngươi (Bật PK)"</b> đã mở khóa!`;
       }
-      document.getElementById("digLog").innerHTML = msg;
+      document.getElementById("treasureResult").innerHTML = msg;
       updateStatusUI();
     }
 
     function activateLiarPK() {
-      if (robbedCount <= 3) {
-        alert("Chưa bị cướp quá 3 lần nên chưa thể kích hoạt Lão tử liều với ngươi!");
-        return;
-      }
+      if (robbedCount <= 3) return;
       pkModeActive = true;
       const banner = document.getElementById("pkBanner");
       banner.className = "pk-banner active-pk";
-      banner.textContent = "🔥 LÃO TỬ LIỀU VỚI NGƯƠI! Toàn bộ tu sĩ 7 Tiên Sơn đang nhìn hai người PK · Xóa giới hạn công pháp!";
-      document.getElementById("duelLog").innerHTML = `
-        🔥 <b>CHẾ ĐỘ SINH TỬ PK ĐÃ MỞ!</b> Toàn bộ tu sĩ trên 7 ngọn Tiên Sơn dừng tu luyện để quan chiến!<br>
-        Mọi giới hạn công pháp đã được gỡ bỏ; hãy kiểm tra <b>Giới hạn cấp công pháp hộ mình</b> trước khi ra chiêu.
-      `;
+      banner.textContent = "🔥 LÃO TỬ LIỀU VỚI NGƯƠI! Toàn bộ tu sĩ 7 Tiên Sơn & Đạo Trường Mây đang nhìn hai người PK · Xóa giới hạn công pháp!";
+      document.getElementById("duelLog").innerHTML =
+        "🔥 <b>SINH TỬ PK BẮT ĐẦU!</b> Toàn bộ tu sĩ dừng tu luyện để quan chiến; mọi giới hạn công pháp đã được xóa bỏ!";
       updateStatusUI();
     }
 
-    /* ===== ĐỘ KIẾP (80% THÀNH CÔNG / 20% THẤT BẠI BAN ĐẦU, TĂNG DẦN THẤT BẠI THEO CẤP) ===== */
-    function startTribulation() {
-      if (exp < maxExp && !readyForTribulation) {
-        alert("Chưa đủ kinh nghiệm (EXP) để vào độ kiếp! Hãy Đào Bảo hoặc dùng Admin +500 EXP.");
+    function renderTreasureInventory() {
+      const box = document.getElementById("treasureInventory");
+      const entries = Object.entries(foundTreasures);
+      if (!entries.length) {
+        box.innerHTML = `<div class="treasure-count">Chưa có bảo vật</div>`;
         return;
       }
-      tribStep = 1;
+      box.innerHTML = entries.map(([name, count]) => {
+        const item = treasurePool.find(x => x.name === name);
+        return `
+          <div class="treasure-count" style="color:${item.color}">
+            ${item.icon} ${item.name} × ${count}
+          </div>
+        `;
+      }).join("");
+    }
+
+    /* ===== HỆ THỐNG TIÊN NHÂN NGỒI MÂY THẢ ĐÀO BẢO ===== */
+    let cloudAutoTimer = null;
+    let cloudAutoEnabled = false;
+
+    function releaseCloudTreasure() {
+      const world = document.getElementById("cloudWorld");
+      const log = document.getElementById("cloudDropLog");
+      if (!world || !log) return;
+
+      const masters = world.querySelectorAll(".cloud-master");
+      const masterIndex = Math.floor(Math.random() * masters.length);
+      const master = masters[masterIndex];
+
+      const treasure = getRandomTreasure();
+      const worldRect = world.getBoundingClientRect();
+      const masterRect = master.getBoundingClientRect();
+      const centerX = masterRect.left + masterRect.width / 2 - worldRect.left;
+
+      const fallingItem = document.createElement("div");
+      fallingItem.className = "cloud-release";
+      fallingItem.textContent = treasure.icon;
+      fallingItem.style.left = centerX + "px";
+      fallingItem.style.color = treasure.color;
+      world.appendChild(fallingItem);
+
+      syncTreasureToBag(treasure);
+      exp += Math.round(treasure.exp * 0.6);
+      if (exp >= maxExp) readyForTribulation = true;
+      updateStatusUI();
+
+      const masterNames = [
+        "Thanh Vân Chân Nhân",
+        "Tử Hà Tiên Tử",
+        "Huyền Thiên Lão Tổ",
+        "Vạn Kiếm Tiên Tôn"
+      ];
+
+      log.innerHTML =
+        `☁️ <b>${masterNames[masterIndex]}</b> vừa thả xuống ` +
+        `<span style="color:${treasure.color}">${treasure.icon} ${treasure.name}</span>` +
+        ` – ${treasure.rank} (+${Math.round(treasure.exp * 0.6)} EXP)`;
+
+      setTimeout(() => fallingItem.remove(), 2700);
+    }
+
+    function toggleCloudAuto() {
+      const button = document.getElementById("cloudAutoButton");
+      if (!cloudAutoEnabled) {
+        cloudAutoEnabled = true;
+        button.textContent = "⏸ Dừng tự động thả";
+        releaseCloudTreasure();
+        cloudAutoTimer = setInterval(() => {
+          releaseCloudTreasure();
+        }, 7000);
+      } else {
+        cloudAutoEnabled = false;
+        clearInterval(cloudAutoTimer);
+        cloudAutoTimer = null;
+        button.textContent = "🔄 Bật tự động thả";
+        document.getElementById("cloudDropLog").textContent =
+          "Các vị tiên nhân tạm dừng ban phát cơ duyên.";
+      }
+    }
+
+    /* ===== ĐỘ KIẾP ĐÀI ===== */
+    function startTribulation() {
+      if (exp < maxExp && !readyForTribulation) {
+        alert("Chưa đủ kinh nghiệm (EXP) để vào độ kiếp! Hãy đào bảo hoặc nhận cơ duyên trên mây.");
+        return;
+      }
       document.getElementById("tribulationProgress").style.width = "35%";
       document.getElementById("tribulationStatus").textContent =
         "Hắc vân cuồn cuộn, thiên kiếp sắp giáng xuống! Bấm VẬN CÔNG CHỐNG KIẾP!";
@@ -1169,8 +1638,7 @@
       l.classList.add("strike");
 
       const failRate = getTribFailRate();
-      const roll = Math.random() * 100;
-      const passed = hackTribSuccess ? true : (roll >= failRate);
+      const passed = hackTribSuccess ? true : (Math.random() * 100 >= failRate);
 
       document.getElementById("tribulationProgress").style.width = "100%";
       document.getElementById("resistTribulation").disabled = true;
@@ -1183,15 +1651,13 @@
         readyForTribulation = exp >= maxExp;
         playerMaxHp += 800;
         playerHp = playerMaxHp;
-        document.getElementById("tribulationStatus").innerHTML = `
-          ✨ <b>ĐỘ KIẾP THÀNH CÔNG!</b> Bước lên <b>Cấp ${level} (${getRealmName(level)})</b>!
-        `;
+        document.getElementById("tribulationStatus").innerHTML =
+          `✨ <b>ĐỘ KIẾP THÀNH CÔNG!</b> Bước lên <b>Cấp ${level} (${getRealmName(level)})</b>!`;
       } else {
         exp = Math.max(0, exp - Math.round(maxExp * 0.4));
         playerHp = Math.max(100, playerHp - 1500);
-        document.getElementById("tribulationStatus").innerHTML = `
-          💥 <b>ĐỘ KIẾP THẤT BẠI!</b> Lôi kiếp đánh trọng thương, mất một phần EXP và sinh lực!
-        `;
+        document.getElementById("tribulationStatus").innerHTML =
+          `💥 <b>ĐỘ KIẾP THẤT BẠI!</b> Lôi kiếp đánh trọng thương, mất một phần EXP và sinh lực!`;
       }
       syncDuelBars();
       updateStatusUI();
@@ -1284,7 +1750,7 @@
         : `<option value="">-- Túi đồ trống --</option>`;
     }
 
-    /* ===== 4. PK & 5. THẦN HỒN TIÊU TÁN ===== */
+    /* ===== SINH TỬ ĐẤU PHÁP (PK) & THẦN HỒN TIÊU TÁN ===== */
     let playerMaxHp = 5000;
     let playerHp = 5000;
     let playerMp = 3000;
@@ -1306,13 +1772,14 @@
     }
 
     function triggerSoulVanish(reason) {
-      // Thần hồn tiêu tán: HP về 0, EXP về 0, xóa toàn bộ vật phẩm
       playerHp = 0;
       exp = 0;
       readyForTribulation = false;
       itemQuantities = Array(30).fill(0);
+      for (const k of Object.keys(foundTreasures)) delete foundTreasures[k];
       pkModeActive = false;
 
+      renderTreasureInventory();
       renderItems();
       refreshDuelItemSelect();
       syncDuelBars();
@@ -1337,7 +1804,6 @@
         return;
       }
       const t = techniquesData[Number(document.getElementById("duelTechnique").value)];
-      // Khi PK: xóa mọi giới hạn công pháp (dùng được mọi chiêu dù cấp thấp)
       const dmg = pkModeActive ? Math.round(t.damage * 1.25) : t.damage;
       enemyHp = Math.max(0, enemyHp - dmg);
 
@@ -1358,7 +1824,6 @@
         return;
       }
 
-      // Đối thủ phản công — áp dụng "Giới hạn cấp công pháp hộ mình"
       const capRank = rarityRankOrder[document.getElementById("selfCapSelect").value] || 6;
       const allowedEnemyTechs = techniquesData.filter(x => rarityRankOrder[x.rank] <= capRank);
       const enemyTech = allowedEnemyTechs[Math.floor(Math.random() * allowedEnemyTechs.length)] || techniquesData[0];
@@ -1447,10 +1912,17 @@
     function adminUnlockPunish() {
       robbedCount = Math.max(4, robbedCount + 1);
       updateStatusUI();
-      document.getElementById("digLog").innerHTML =
-        "🛠️ Admin đã mở khóa trạng thái bị cướp > 3 lần! Bấm <b>LÃO TỬ LIỀU VỚI NGƯƠI (BẬT PK)</b> để vào sinh tử chiến.";
+      document.getElementById("treasureResult").innerHTML =
+        "🛠️ Admin đã mở khóa trạng thái bị cướp > 3 lần! Bấm <b>Lão tử liều với ngươi (Bật PK)</b> để vào sinh tử chiến.";
     }
 
+    window.digForTreasure = digForTreasure;
+    window.robByHigherCultivator = robByHigherCultivator;
+    window.activateLiarPK = activateLiarPK;
+    window.releaseCloudTreasure = releaseCloudTreasure;
+    window.toggleCloudAuto = toggleCloudAuto;
+    window.startTribulation = startTribulation;
+    window.resistTribulation = resistTribulation;
     window.setItemFilter = setItemFilter;
     window.useItem = useItem;
     window.selectAndCast = selectAndCast;
@@ -1458,11 +1930,6 @@
     window.playerUseItem = playerUseItem;
     window.playerDefend = playerDefend;
     window.resetDuel = resetDuel;
-    window.digTreasure = digTreasure;
-    window.robByHigherCultivator = robByHigherCultivator;
-    window.activateLiarPK = activateLiarPK;
-    window.startTribulation = startTribulation;
-    window.resistTribulation = resistTribulation;
     window.triggerSoulVanish = triggerSoulVanish;
     window.adminAddExp = adminAddExp;
     window.adminAddStones = adminAddStones;
