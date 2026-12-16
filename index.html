@@ -3,306 +3,567 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vấn Đạo Đại Sơn - Thất Đại Tiên Y 3D</title>
+  <title>Vấn Đạo Đại Sơn - Thất Đại Tiên Sơn 3D</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Georgia, serif; }
-    body { overflow: hidden; background: #080810; color: #f5e9ca; }
-    #hud {
-      position: fixed; top: 16px; left: 16px; z-index: 10;
-      background: rgba(17, 17, 29, 0.85); border: 1px solid #78613d;
-      border-radius: 14px; padding: 16px; width: 300px;
-      box-shadow: 0 8px 25px rgba(0,0,0,0.6); backdrop-filter: blur(6px);
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
-    #hud h1 {
-      font-size: 20px; color: #e9c879; letter-spacing: 2px;
-      text-shadow: 0 0 12px rgba(214, 169, 76, 0.6); margin-bottom: 10px;
+
+    body {
+      font-family: Georgia, serif;
+      color: #f5e9ca;
+      background:
+        radial-gradient(ellipse at top, #33254b 0%, #11101e 48%, #080810 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
     }
-    .stat { font-size: 14px; margin: 6px 0; display: flex; justify-content: space-between; }
-    .bar-wrap { width: 100%; height: 10px; background: #1e1b2e; border-radius: 999px; overflow: hidden; margin: 8px 0 12px; border: 1px solid #4a3c28; }
-    .bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #b8a18a, #e9c879); transition: width 0.2s; }
-    .outfit-box {
-      margin: 10px 0; padding: 10px; border-radius: 10px;
-      background: rgba(39, 34, 56, 0.7); border: 1px solid var(--glow, #b8a18a);
+
+    header {
+      text-align: center;
+      padding: 36px 15px 18px;
     }
-    .outfit-title { font-weight: bold; color: var(--glow, #b8a18a); font-size: 15px; }
-    .outfit-sub { font-size: 12px; color: #c9c1b0; margin-top: 4px; line-height: 1.4; }
-    .btn-row { display: flex; gap: 8px; margin-top: 10px; }
-    button {
-      flex: 1; padding: 10px 8px; border: none; border-radius: 8px;
-      background: var(--glow, #e3bd56); color: #17121b; font-weight: bold; cursor: pointer;
-      font-family: Arial, sans-serif; font-size: 13px;
+
+    header h1 {
+      font-size: clamp(28px, 5vw, 48px);
+      color: #e9c879;
+      letter-spacing: 5px;
+      text-shadow: 0 0 22px #d6a94c;
+      margin-bottom: 10px;
     }
-    button:hover { filter: brightness(1.15); }
-    button.secondary { background: #272238; color: #f5e9ca; border: 1px solid #78613d; }
-    #log { margin-top: 10px; font-size: 12px; color: #e9c879; min-height: 18px; font-style: italic; }
+
+    header p {
+      color: #c5b58e;
+      letter-spacing: 2px;
+    }
+
+    .container {
+      width: min(1240px, 95%);
+      margin: auto;
+      padding-bottom: 60px;
+    }
+
+    /* ===== KHUNG SÂN THI ĐẤU & 7 NGỌN NÚI 3D ===== */
+    .stage-3d-wrap {
+      position: relative;
+      width: 100%;
+      height: 520px;
+      border: 1px solid #8d754d;
+      border-radius: 20px;
+      overflow: hidden;
+      background: #090a14;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.7);
+    }
+
+    #canvas3d {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .stage-badge {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      z-index: 5;
+      background: rgba(17, 17, 29, 0.85);
+      border: 1px solid #8d754d;
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 13px;
+      color: #f1d58d;
+    }
+
+    /* ===== BẢN ĐỒ THẤT ĐẠI TIÊN SƠN ===== */
+    .map-section {
+      margin-top: 32px;
+      padding: 25px 15px;
+      border: 1px solid #8d754d;
+      border-radius: 20px;
+      background: linear-gradient(#17172a, #090a14);
+      overflow: hidden;
+    }
+
+    .map-title {
+      text-align: center;
+      color: #f1d58d;
+      font-size: 28px;
+      letter-spacing: 4px;
+    }
+
+    .map-subtitle {
+      text-align: center;
+      color: #aaa0b8;
+      margin: 8px 0 24px;
+    }
+
+    .peak-tabs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .peak-card {
+      background: linear-gradient(145deg, #272238, #11111d);
+      border: 1px solid #78613d;
+      border-radius: 12px;
+      padding: 14px 12px;
+      text-align: center;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .peak-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--cloud);
+      box-shadow: 0 0 18px var(--cloud);
+    }
+
+    .peak-card.active {
+      border-color: var(--cloud);
+      box-shadow: 0 0 22px var(--cloud);
+      background: linear-gradient(145deg, #322b47, #171525);
+    }
+
+    .peak-card .num {
+      font-size: 12px;
+      color: #c5b58e;
+      margin-bottom: 4px;
+    }
+
+    .peak-card .m-name {
+      color: var(--cloud);
+      font-weight: bold;
+      font-size: 15px;
+      margin-bottom: 4px;
+    }
+
+    .peak-card .m-robe {
+      font-size: 12px;
+      color: #dcd3c0;
+    }
+
+    .mountain-detail {
+      padding: 22px;
+      border: 1px solid #9e8051;
+      border-radius: 14px;
+      background: #171525;
+      line-height: 1.8;
+    }
+
+    .mountain-detail h2 {
+      color: var(--cloud, #e9c879);
+      margin-bottom: 6px;
+    }
+
+    .cultivation-bar {
+      width: 100%;
+      height: 13px;
+      background: #353044;
+      border-radius: 20px;
+      overflow: hidden;
+      margin: 12px 0;
+    }
+
+    .cultivation-progress {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #5de0c3, #f4d17c);
+      transition: width 0.4s;
+      box-shadow: 0 0 12px #eac76a;
+    }
+
+    .train-button {
+      margin-top: 10px;
+      background: linear-gradient(90deg, #c69c50, #f3df9e);
+      color: #211629;
+      border: 0;
+      padding: 12px 22px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .train-button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    #statusLog {
+      margin-top: 12px;
+      color: #f1d58d;
+      font-style: italic;
+      font-size: 14px;
+    }
+
+    footer {
+      text-align: center;
+      color: #8d806c;
+      padding: 25px;
+    }
   </style>
 </head>
 <body>
-  <div id="hud">
+  <header>
     <h1>VẤN ĐẠO ĐẠI SƠN</h1>
-    <div class="stat"><span>Cảnh giới:</span><strong id="realm">Luyện Khí Kỳ</strong></div>
-    <div class="stat"><span>Linh lực:</span><span id="qiText">0 / 100</span></div>
-    <div class="bar-wrap"><div class="bar-fill" id="qiBar"></div></div>
+    <p>THẤT ĐẠI TIÊN SƠN · THẤT ĐẠI TIÊN Y · SÂN THI ĐẤU 3D</p>
+  </header>
 
-    <div class="outfit-box" id="outfitBox">
-      <div class="outfit-title" id="outfitName">01 · Phàm phẩm - Thanh Y</div>
-      <div class="outfit-sub" id="outfitDesc">Linh quang: Không có linh quang.</div>
+  <main class="container">
+    <div class="stage-3d-wrap">
+      <div class="stage-badge" id="stageBadge">Sân Thi Đấu Trung Tâm · 7 Tiên Sơn Tọa Thiền</div>
+      <div id="canvas3d"></div>
     </div>
 
-    <div class="btn-row">
-      <button id="cultivateBtn">Tọa Thiền (+20)</button>
-      <button id="robeBtn" class="secondary">Đổi Tiên Y</button>
-    </div>
-    <div id="log">Một niệm thành tiên, một bước thành thánh...</div>
-  </div>
+    <section class="map-section">
+      <h2 class="map-title">BẢN ĐỒ THẤT ĐẠI TIÊN SƠN</h2>
+      <p class="map-subtitle">Mỗi đỉnh núi có một đám mây linh khí, lầu các và tu sĩ tọa thiền riêng</p>
+
+      <div class="peak-tabs" id="peakTabs"></div>
+
+      <div class="mountain-detail" id="mountainDetail">
+        <h2 id="detailTitle"></h2>
+        <p id="detailRank"></p>
+        <p id="detailOutfit"></p>
+        <p id="detailDesc"></p>
+
+        <div class="cultivation-bar">
+          <div class="cultivation-progress" id="progressBar"></div>
+        </div>
+        <div id="progressText">Độ cảm ngộ: 0%</div>
+
+        <button class="train-button" id="trainBtn">Tu Luyện Trên Đỉnh Này (+25%)</button>
+        <div id="statusLog">Hãy chọn một ngọn núi hoặc bấm Tu Luyện.</div>
+      </div>
+    </section>
+  </main>
+
+  <footer>✦ Vấn Đạo Đại Sơn · Một niệm thành tiên, một bước thành thánh ✦</footer>
 
   <script type="module">
     import * as THREE from 'https://unpkg.com/three@0.160.0/build/three.module.js';
 
-    // Dữ liệu Thất Đại Tiên Y của bạn
-    const outfits = [
+    const peaksData = [
       {
-        realm: "Phàm Nhân / Luyện Khí", level: "Phàm phẩm", name: "Thanh Y",
-        color: "#b8a18a", glow: "#b8a18a",
-        effect: "Tăng nhẹ khả năng chống bụi và thời tiết.", aura: "Không có linh quang."
+        name: "Thanh Phong Sơn",
+        rank: "Nhất Phẩm · Phàm Nhân / Luyện Khí",
+        outfit: "Thanh Y (Phàm phẩm)",
+        cloud: "#b8a18a",
+        mountainLight: "#544842",
+        mountainDark: "#242026",
+        height: 4.6,
+        desc: "Ngọn núi mở đầu giữa làn gió nhẹ, giúp dẫn khí nhập thể và ổn định tâm thần."
       },
       {
-        realm: "Trúc Cơ Kỳ", level: "Hoàng phẩm", name: "Linh Vân Bào",
-        color: "#e3bd56", glow: "#e3bd56",
-        effect: "Tụ khí nhẹ, chống lạnh và chống nóng.", aura: "Ánh vàng nhạt."
+        name: "Linh Vân Đỉnh",
+        rank: "Nhị Phẩm · Trúc Cơ Kỳ",
+        outfit: "Linh Vân Bào (Hoàng phẩm)",
+        cloud: "#e3bd56",
+        mountainLight: "#6b5729",
+        mountainDark: "#2a2419",
+        height: 5.5,
+        desc: "Linh vân tụ hội quanh đỉnh, hỗ trợ trúc cơ vững chắc và chống lại hàn nhiệt."
       },
       {
-        realm: "Kim Đan Kỳ", level: "Huyền phẩm", name: "Huyền Thiên Y",
-        color: "#64a9dc", glow: "#64a9dc",
-        effect: "Tăng khả năng phòng ngự và ổn định linh lực.", aura: "Linh quang xanh lam."
+        name: "Huyền Băng Sơn",
+        rank: "Tam Phẩm · Kim Đan Kỳ",
+        outfit: "Huyền Thiên Y (Huyền phẩm)",
+        cloud: "#64a9dc",
+        mountainLight: "#2e5982",
+        mountainDark: "#162436",
+        height: 6.4,
+        desc: "Sơn thể sừng sững trong sương xanh, tôi luyện đạo tâm và ngưng tụ kim đan."
       },
       {
-        realm: "Nguyên Anh Kỳ", level: "Địa phẩm", name: "Tử Kim Chiến Bào",
-        color: "#bc83e8", glow: "#bc83e8",
-        effect: "Tạo hộ thể linh thuẫn, giảm sát thương.", aura: "Tử khí quanh thân."
+        name: "Tử Tiêu Phong",
+        rank: "Tứ Phẩm · Nguyên Anh Kỳ",
+        outfit: "Tử Kim Chiến Bào (Địa phẩm)",
+        cloud: "#bc83e8",
+        mountainLight: "#55327a",
+        mountainDark: "#231733",
+        height: 7.3,
+        desc: "Tử khí cuộn trào quanh đỉnh, rèn luyện sát phạt chi ý và linh thuẫn hộ thể."
       },
       {
-        realm: "Hóa Thần Kỳ", level: "Thiên phẩm", name: "Cửu Thiên Tiên Y",
-        color: "#f4d98a", glow: "#f4d98a",
-        effect: "Tự động hộ chủ, tăng khả năng hồi phục linh lực.", aura: "Kim quang rực rỡ."
+        name: "Cửu Thiên Sơn",
+        rank: "Ngũ Phẩm · Hóa Thần Kỳ",
+        outfit: "Cửu Thiên Tiên Y (Thiên phẩm)",
+        cloud: "#f4d98a",
+        mountainLight: "#7c6532",
+        mountainDark: "#2e2514",
+        height: 8.2,
+        desc: "Đón nhật nguyệt tinh hoa, giúp nguyên thần hòa hợp cùng thiên địa pháp tắc."
       },
       {
-        realm: "Đại La Chân Tiên", level: "Tiên phẩm", name: "Vạn Đạo Tiên Bào",
-        color: "#8ad9e8", glow: "#8ad9e8",
-        effect: "Ngự không, hộ thể, điều hòa và tăng cường tiên lực.", aura: "Tinh quang lưu chuyển."
+        name: "Vạn Đạo Sơn",
+        rank: "Lục Phẩm · Đại La Chân Tiên",
+        outfit: "Vạn Đạo Tiên Bào (Tiên phẩm)",
+        cloud: "#8ad9e8",
+        mountainLight: "#2f6a7a",
+        mountainDark: "#152930",
+        height: 9.1,
+        desc: "Tiên quang lưu chuyển như dải ngân hà, dung hợp vạn đạo quy nhất."
       },
       {
-        realm: "Thánh Hoàng Cảnh", level: "Thánh phẩm", name: "Hỗn Độn Thánh Hoàng Bào",
-        color: "#ffbd65", glow: "#ffbd65",
-        effect: "Thánh vực hộ thể, trấn áp linh bảo cấp thấp hơn.", aura: "Hỗn độn thánh quang."
+        name: "Hỗn Độn Đỉnh",
+        rank: "Thất Phẩm · Thánh Hoàng Cảnh",
+        outfit: "Hỗn Độn Thánh Hoàng Bào (Thánh phẩm)",
+        cloud: "#ffbd65",
+        mountainLight: "#855224",
+        mountainDark: "#2e1d10",
+        height: 10.0,
+        desc: "Đỉnh cao tối thượng giữa biển mây hỗn độn, uy áp trấn áp vạn cổ."
       }
     ];
 
-    // Khởi tạo Scene 3D
+    const container = document.getElementById('canvas3d');
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x080810);
-    scene.fog = new THREE.FogExp2(0x080810, 0.032);
+    scene.background = new THREE.Color(0x090a14);
+    scene.fog = new THREE.FogExp2(0x090a14, 0.016);
 
-    const camera = new THREE.PerspectiveCamera(55, window.innerWidth / window.innerHeight, 0.1, 100);
-    camera.position.set(0, 3.0, 6.8);
-    camera.lookAt(0, 1.3, 0);
+    const camera = new THREE.PerspectiveCamera(
+      55,
+      container.clientWidth / container.clientHeight,
+      0.1,
+      200
+    );
+    camera.position.set(0, 13, 27);
+    camera.lookAt(0, 5.5, 0);
 
     const renderer = new THREE.WebGLRenderer({ antialias: true });
-    renderer.setSize(window.innerWidth, window.innerHeight);
-    document.body.appendChild(renderer.domElement);
+    renderer.setSize(container.clientWidth, container.clientHeight);
+    container.appendChild(renderer.domElement);
 
-    // Ánh sáng
-    scene.add(new THREE.AmbientLight(0xffffff, 0.7));
-    const mainLight = new THREE.DirectionalLight(0xfff2d6, 1.5);
-    mainLight.position.set(4, 9, 6);
-    scene.add(mainLight);
+    scene.add(new THREE.AmbientLight(0xb8c7e8, 0.75));
+    const sun = new THREE.DirectionalLight(0xfff2d6, 1.5);
+    sun.position.set(14, 24, 16);
+    scene.add(sun);
 
-    const auraLight = new THREE.PointLight(0xb8a18a, 2.5, 10);
-    auraLight.position.set(0, 1.8, 1.2);
-    scene.add(auraLight);
+    const spotLight = new THREE.PointLight(0xf1d58d, 5, 20);
+    scene.add(spotLight);
 
-    // Đài đá tọa thiền
-    const platform = new THREE.Mesh(
-      new THREE.CylinderGeometry(2.4, 2.9, 0.5, 32),
-      new THREE.MeshStandardMaterial({ color: 0x1b1829, roughness: 0.7 })
+    // Sân thi đấu trung tâm
+    const arena = new THREE.Mesh(
+      new THREE.CylinderGeometry(7.2, 8.2, 0.6, 48),
+      new THREE.MeshStandardMaterial({ color: 0x171525, roughness: 0.75 })
     );
-    platform.position.y = -0.25;
-    scene.add(platform);
+    arena.position.y = -0.3;
+    scene.add(arena);
 
-    // Tạo nhân vật Tu Sĩ 3D ngồi xếp bằng
-    const cultivatorGroup = new THREE.Group();
-    scene.add(cultivatorGroup);
-
-    const robeMat = new THREE.MeshStandardMaterial({ color: 0xb8a18a, roughness: 0.45 });
-    const trimMat = new THREE.MeshStandardMaterial({ color: 0xe9c879, emissive: 0x332200, roughness: 0.3 });
-    const skinMat = new THREE.MeshStandardMaterial({ color: 0xf1c7a5, roughness: 0.6 });
-    const hairMat = new THREE.MeshStandardMaterial({ color: 0x14141c, roughness: 0.5 });
-
-    // Tà áo dưới (ngồi xếp bằng)
-    const lowerRobe = new THREE.Mesh(new THREE.CylinderGeometry(0.65, 1.15, 0.75, 24), robeMat);
-    lowerRobe.position.y = 0.38;
-    cultivatorGroup.add(lowerRobe);
-
-    // Thân trên đạo bào
-    const upperRobe = new THREE.Mesh(new THREE.CylinderGeometry(0.38, 0.62, 1.05, 20), robeMat);
-    upperRobe.position.y = 1.2;
-    cultivatorGroup.add(upperRobe);
-
-    // Đai lưng tiên bào
-    const belt = new THREE.Mesh(new THREE.CylinderGeometry(0.52, 0.54, 0.14, 20), trimMat);
-    belt.position.y = 0.85;
-    cultivatorGroup.add(belt);
-
-    // Hai tay kết ấn phía trước
-    const leftArm = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.18, 0.75, 12), robeMat);
-    leftArm.position.set(-0.42, 1.15, 0.25);
-    leftArm.rotation.set(0.7, 0, -0.45);
-    cultivatorGroup.add(leftArm);
-
-    const rightArm = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.18, 0.75, 12), robeMat);
-    rightArm.position.set(0.42, 1.15, 0.25);
-    rightArm.rotation.set(0.7, 0, 0.45);
-    cultivatorGroup.add(rightArm);
-
-    // Đầu & Búi tóc đạo sĩ
-    const head = new THREE.Mesh(new THREE.SphereGeometry(0.32, 24, 24), skinMat);
-    head.position.y = 1.98;
-    cultivatorGroup.add(head);
-
-    const hairCap = new THREE.Mesh(new THREE.SphereGeometry(0.33, 24, 16, 0, Math.PI * 2, 0, Math.PI * 0.58), hairMat);
-    hairCap.position.y = 2.02;
-    hairCap.rotation.x = -0.2;
-    cultivatorGroup.add(hairCap);
-
-    const topKnot = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.14, 0.22, 16), hairMat);
-    topKnot.position.set(0, 2.38, -0.05);
-    cultivatorGroup.add(topKnot);
-
-    const hairPin = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.015, 0.45, 8), trimMat);
-    hairPin.position.set(0, 2.38, -0.05);
-    hairPin.rotation.z = Math.PI / 2;
-    cultivatorGroup.add(hairPin);
-
-    // Vòng linh quang dưới chân & sau lưng
-    const baseRing = new THREE.Mesh(
-      new THREE.TorusGeometry(1.55, 0.035, 16, 100),
-      new THREE.MeshBasicMaterial({ color: 0xb8a18a })
+    const arenaRing = new THREE.Mesh(
+      new THREE.RingGeometry(5.2, 5.5, 64),
+      new THREE.MeshBasicMaterial({ color: 0xf1d58d, side: THREE.DoubleSide })
     );
-    baseRing.rotation.x = Math.PI / 2;
-    baseRing.position.y = 0.05;
-    scene.add(baseRing);
+    arenaRing.rotation.x = -Math.PI / 2;
+    arenaRing.position.y = 0.02;
+    scene.add(arenaRing);
 
-    const haloRing = new THREE.Mesh(
-      new THREE.TorusGeometry(0.85, 0.025, 16, 80),
-      new THREE.MeshBasicMaterial({ color: 0xb8a18a })
-    );
-    haloRing.position.set(0, 1.65, -0.45);
-    cultivatorGroup.add(haloRing);
-
-    // Hạt linh khí bay quanh
-    const count = 260;
-    const positions = new Float32Array(count * 3);
-    for (let i = 0; i < count; i++) {
-      positions[i * 3] = (Math.random() - 0.5) * 12;
-      positions[i * 3 + 1] = Math.random() * 7;
-      positions[i * 3 + 2] = (Math.random() - 0.5) * 12;
+    function makeCloud(colorHex, scale = 1) {
+      const g = new THREE.Group();
+      const mat = new THREE.MeshStandardMaterial({
+        color: new THREE.Color(colorHex),
+        emissive: new THREE.Color(colorHex).multiplyScalar(0.22),
+        roughness: 0.85,
+        transparent: true,
+        opacity: 0.92
+      });
+      [[0, 0, 0, 1.05], [-0.9, -0.1, 0.2, 0.75], [0.9, -0.05, -0.1, 0.8], [0.3, 0.32, 0.2, 0.7], [-0.4, 0.25, -0.2, 0.65]]
+        .forEach(([x, y, z, r]) => {
+          const m = new THREE.Mesh(new THREE.SphereGeometry(r * scale, 16, 16), mat);
+          m.position.set(x * scale, y * scale, z * scale);
+          g.add(m);
+        });
+      return g;
     }
-    const particleGeo = new THREE.BufferGeometry();
-    particleGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-    const particleMat = new THREE.PointsMaterial({ color: 0xb8a18a, size: 0.08 });
-    const particles = new THREE.Points(particleGeo, particleMat);
-    scene.add(particles);
 
-    // Trạng thái tu luyện & Tiên Y
+    function makeCultivator(colorHex, idx) {
+      const g = new THREE.Group();
+      const hex = new THREE.Color(colorHex);
+      const robeMat = new THREE.MeshStandardMaterial({
+        color: hex,
+        emissive: hex.clone().multiplyScalar(idx === 0 ? 0.02 : 0.22),
+        roughness: 0.45
+      });
+      const trimMat = new THREE.MeshStandardMaterial({ color: 0xe9c879, roughness: 0.3 });
+      const skinMat = new THREE.MeshStandardMaterial({ color: 0xf1c7a5, roughness: 0.6 });
+      const hairMat = new THREE.MeshStandardMaterial({ color: 0x151520, roughness: 0.5 });
+
+      const lower = new THREE.Mesh(new THREE.CylinderGeometry(0.4, 0.75, 0.46, 20), robeMat);
+      lower.position.y = 0.23;
+      g.add(lower);
+
+      const upper = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.38, 0.65, 18), robeMat);
+      upper.position.y = 0.75;
+      g.add(upper);
+
+      const belt = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.34, 0.09, 18), trimMat);
+      belt.position.y = 0.52;
+      g.add(belt);
+
+      const head = new THREE.Mesh(new THREE.SphereGeometry(0.21, 20, 20), skinMat);
+      head.position.y = 1.25;
+      g.add(head);
+
+      const hair = new THREE.Mesh(new THREE.SphereGeometry(0.22, 20, 14, 0, Math.PI * 2, 0, Math.PI * 0.58), hairMat);
+      hair.position.y = 1.28;
+      hair.rotation.x = -0.2;
+      g.add(hair);
+
+      const knot = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.09, 0.14, 14), hairMat);
+      knot.position.set(0, 1.5, -0.04);
+      g.add(knot);
+
+      const ring = new THREE.Mesh(
+        new THREE.TorusGeometry(0.52, 0.02, 12, 60),
+        new THREE.MeshBasicMaterial({ color: hex })
+      );
+      ring.position.set(0, 1.02, -0.28);
+      ring.visible = idx > 0;
+      g.add(ring);
+
+      return { g, ring };
+    }
+
+    const peaks3D = [];
+    const orbitRadius = 12.5;
+
+    peaksData.forEach((d, i) => {
+      const angle = (i / 7) * Math.PI * 2 - Math.PI / 2;
+      const x = Math.cos(angle) * orbitRadius;
+      const z = Math.sin(angle) * orbitRadius;
+
+      const peakGroup = new THREE.Group();
+      peakGroup.position.set(x, 0, z);
+
+      const mountain = new THREE.Mesh(
+        new THREE.CylinderGeometry(1.1, 3.7, d.height, 9),
+        new THREE.MeshStandardMaterial({
+          color: new THREE.Color(d.mountainLight),
+          emissive: new THREE.Color(d.mountainDark).multiplyScalar(0.25),
+          roughness: 0.85,
+          flatShading: true
+        })
+      );
+      mountain.position.y = d.height / 2;
+      peakGroup.add(mountain);
+
+      const snow = new THREE.Mesh(
+        new THREE.ConeGeometry(1.18, d.height * 0.22, 9),
+        new THREE.MeshStandardMaterial({ color: 0xe9edf5, roughness: 0.6, flatShading: true })
+      );
+      snow.position.y = d.height + d.height * 0.08;
+      peakGroup.add(snow);
+
+      const cloud = makeCloud(d.cloud, 1.05);
+      cloud.position.y = d.height + 0.45;
+      peakGroup.add(cloud);
+
+      const { g: cultivator, ring } = makeCultivator(d.cloud, i);
+      cultivator.position.y = d.height + 0.92;
+      cultivator.lookAt(0, d.height + 0.92, 0);
+      peakGroup.add(cultivator);
+
+      scene.add(peakGroup);
+      peaks3D.push({ x, z, height: d.height, cloud, cultivator, ring });
+    });
+
+    // Giao diện bản đồ & tu luyện
     let currentIdx = 0;
-    let qi = 0;
-    let maxQi = 100;
+    const progress = peaksData.map(() => 0);
 
-    const realmEl = document.getElementById('realm');
-    const qiTextEl = document.getElementById('qiText');
-    const qiBarEl = document.getElementById('qiBar');
-    const outfitNameEl = document.getElementById('outfitName');
-    const outfitDescEl = document.getElementById('outfitDesc');
-    const logEl = document.getElementById('log');
+    const tabsEl = document.getElementById('peakTabs');
+    const detailEl = document.getElementById('mountainDetail');
+    const titleEl = document.getElementById('detailTitle');
+    const rankEl = document.getElementById('detailRank');
+    const outfitEl = document.getElementById('detailOutfit');
+    const descEl = document.getElementById('detailDesc');
+    const barEl = document.getElementById('progressBar');
+    const progTextEl = document.getElementById('progressText');
+    const trainBtn = document.getElementById('trainBtn');
+    const statusLog = document.getElementById('statusLog');
+    const stageBadge = document.getElementById('stageBadge');
 
-    function applyOutfit(idx) {
-      const o = outfits[idx];
-      const hex = new THREE.Color(o.color);
-
-      // Cập nhật màu 3D
-      robeMat.color.copy(hex);
-      robeMat.emissive.copy(hex).multiplyScalar(idx === 0 ? 0.02 : 0.18);
-      baseRing.material.color.copy(hex);
-      haloRing.material.color.copy(hex);
-      haloRing.visible = idx > 0; // Phàm phẩm chưa có linh quang
-      particleMat.color.copy(hex);
-      auraLight.color.copy(hex);
-      auraLight.intensity = 1.2 + idx * 0.6;
-
-      // Cập nhật giao diện HUD
-      document.documentElement.style.setProperty('--glow', o.glow);
-      realmEl.textContent = o.realm;
-      outfitNameEl.textContent = `${String(idx + 1).padStart(2, '0')} · ${o.level} - ${o.name}`;
-      outfitDescEl.innerHTML = `<b>Công năng:</b> ${o.effect}<br><b>Linh quang:</b> ${o.aura}`;
-    }
-
-    function updateQiUI() {
-      qiTextEl.textContent = `${qi} / ${maxQi}`;
-      qiBarEl.style.width = `${Math.min(100, (qi / maxQi) * 100)}%`;
-      qiBarEl.style.background = `linear-gradient(90deg, #78613d, ${outfits[currentIdx].glow})`;
-    }
-
-    document.getElementById('cultivateBtn').addEventListener('click', () => {
-      qi += 20;
-      logEl.textContent = `Đang vận chuyển linh lực qua ${outfits[currentIdx].name}...`;
-      if (qi >= maxQi) {
-        qi -= maxQi;
-        if (currentIdx < outfits.length - 1) {
-          currentIdx++;
-          maxQi = Math.round(maxQi * 1.45);
-          applyOutfit(currentIdx);
-          logEl.textContent = `Đột phá thành công! Đã khoác lên ${outfits[currentIdx].name}!`;
-        } else {
-          qi = maxQi;
-          logEl.textContent = `Đã đạt đỉnh phong Thánh Hoàng Cảnh!`;
-        }
-      }
-      updateQiUI();
+    peaksData.forEach((d, i) => {
+      const card = document.createElement('div');
+      card.className = 'peak-card';
+      card.style.setProperty('--cloud', d.cloud);
+      card.innerHTML = `
+        <div class="num">Đỉnh ${String(i + 1).padStart(2, '0')}</div>
+        <div class="m-name">${d.name}</div>
+        <div class="m-robe">${d.outfit}</div>
+      `;
+      card.addEventListener('click', () => {
+        currentIdx = i;
+        updateView();
+        statusLog.textContent = `Đã chuyển sang quan sát ${d.name}.`;
+      });
+      tabsEl.appendChild(card);
     });
 
-    document.getElementById('robeBtn').addEventListener('click', () => {
-      currentIdx = (currentIdx + 1) % outfits.length;
-      applyOutfit(currentIdx);
-      updateQiUI();
-      logEl.textContent = `Đã thay đổi sang ${outfits[currentIdx].name} (${outfits[currentIdx].level}).`;
+    function updateView() {
+      const d = peaksData[currentIdx];
+      const p = progress[currentIdx];
+
+      detailEl.style.setProperty('--cloud', d.cloud);
+      titleEl.textContent = `${d.name} — ${d.outfit}`;
+      rankEl.innerHTML = `<b>Cảnh giới:</b> ${d.rank}`;
+      outfitEl.innerHTML = `<b>Sắc linh khí:</b> ${d.cloud}`;
+      descEl.textContent = d.desc;
+
+      barEl.style.width = `${p}%`;
+      progTextEl.textContent = `Độ cảm ngộ: ${p}%`;
+      trainBtn.disabled = p >= 100;
+      trainBtn.textContent = p >= 100 ? 'Đã Viên Mãn Đỉnh Này' : 'Tu Luyện Trên Đỉnh Này (+25%)';
+
+      stageBadge.textContent = `Đang chú ý: ${d.name} (${d.outfit})`;
+      spotLight.color.set(d.cloud);
+
+      Array.from(tabsEl.children).forEach((el, idx) => {
+        el.classList.toggle('active', idx === currentIdx);
+      });
+    }
+
+    trainBtn.addEventListener('click', () => {
+      progress[currentIdx] = Math.min(100, progress[currentIdx] + 25);
+      const d = peaksData[currentIdx];
+      statusLog.textContent = `Đang hấp thu linh khí tại ${d.name}... (${progress[currentIdx]}%)`;
+      updateView();
     });
 
-    applyOutfit(0);
-    updateQiUI();
+    updateView();
 
-    // Vòng lặp chuyển động 3D
+    let camAngle = 0;
     function animate() {
       requestAnimationFrame(animate);
       const t = Date.now() * 0.002;
-      cultivatorGroup.position.y = Math.sin(t) * 0.08 + (currentIdx * 0.05); // Cảnh giới càng cao lơ lửng càng cao
-      cultivatorGroup.rotation.y = Math.sin(t * 0.4) * 0.25;
-      baseRing.rotation.z += 0.01 + currentIdx * 0.004;
-      haloRing.rotation.z -= 0.015 + currentIdx * 0.005;
 
-      const pos = particles.geometry.attributes.position.array;
-      for (let i = 1; i < pos.length; i += 3) {
-        pos[i] += 0.015 + currentIdx * 0.004;
-        if (pos[i] > 7) pos[i] = 0;
-      }
-      particles.geometry.attributes.position.needsUpdate = true;
+      peaks3D.forEach((pk, idx) => {
+        pk.cloud.position.y = pk.height + 0.45 + Math.sin(t * 0.8 + idx) * 0.12;
+        pk.cloud.rotation.y += 0.0025;
+        pk.cultivator.position.y = pk.height + 0.92 + Math.sin(t * 1.1 + idx) * 0.09;
+        if (pk.ring.visible) pk.ring.rotation.z -= 0.015;
+      });
+
+      const active = peaks3D[currentIdx];
+      spotLight.position.set(active.x * 0.85, active.height + 3, active.z * 0.85);
+
+      camAngle += 0.002;
+      camera.position.x = Math.sin(camAngle) * 26;
+      camera.position.z = Math.cos(camAngle) * 26;
+      camera.lookAt(0, 5.5, 0);
+
+      arenaRing.rotation.z += 0.004;
       renderer.render(scene, camera);
     }
     animate();
 
     window.addEventListener('resize', () => {
-      camera.aspect = window.innerWidth / window.innerHeight;
+      if (!container.clientWidth || !container.clientHeight) return;
+      camera.aspect = container.clientWidth / container.clientHeight;
       camera.updateProjectionMatrix();
-      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.setSize(container.clientWidth, container.clientHeight);
     });
   </script>
 </body>
