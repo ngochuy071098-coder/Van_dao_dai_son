@@ -157,6 +157,7 @@ function mpRenderPlayers(players) {
   });
   mpRenderOnMountains();
 }
+window.dispatchEvent(new CustomEvent("mp:playersUpdated", { detail: mpPlayers }));
 
 function mpRenderOnMountains() {
   const mountains = document.querySelectorAll(".mountain");
