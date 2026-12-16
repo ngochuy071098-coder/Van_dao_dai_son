@@ -314,34 +314,7 @@ const particles = new THREE.Points(pGeo, pMat);
 scene.add(particles);
 
 // Trạng thái tu luyện từng ngọn núi
-let activeIdx = 0;
-const progressList = peaksData.map(() => 0);
 
-const mountainSelectEl = document.getElementById('mountainSelect');
-const mountainTitleEl = document.getElementById('mountainTitle');
-const mountainRankEl = document.getElementById('mountainRank');
-const mountainOutfitEl = document.getElementById('mountainOutfit');
-const mountainDescEl = document.getElementById('mountainDesc');
-const progressBarEl = document.getElementById('progressBar');
-const progressTextEl = document.getElementById('progressText');
-const trainBtnEl = document.getElementById('trainBtn');
-const logEl = document.getElementById('log');
-
-// Tạo 7 nút chọn nhanh ngọn núi trên giao diện
-peaksData.forEach((d, idx) => {
-  const btn = document.createElement('button');
-  btn.textContent = `${idx + 1}`;
-  btn.title = d.mountainName;
-  btn.style.borderColor = d.cloudColor;
-  btn.addEventListener('click', () => {
-    activeIdx = idx;
-    renderUI();
-    logEl.textContent = `Đã chuyển tầm nhìn tới ${d.mountainName}.`;
-  });
-  mountainSelectEl.appendChild(btn);
-});
-
-function renderUI() {
   const d = peaksData[activeIdx];
   const prog = progressList[activeIdx];
 
@@ -389,6 +362,157 @@ function animate() {
     // Tu sĩ tọa thiền nhấp nhô như @keyframes meditate
     p.cultivator.position.y = p.data.height + 0.95 + Math.sin(t * 1.1 + idx) * 0.09;
     if (p.ring.visible) p.ring.rotation.z -= 0.015;
+  });
+
+  const cur = peaks[activeIdx];
+  activeLight.position.set(cur.x * 0.85, cur.data.height + 3, cur.z * 0.85);
+
+  camAngle += 0.002;
+  camera.position.x = Math.sin(camAngle) * 27;
+  camera.position.z = Math.cos(camAngle) * 27;
+  camera.lookAt(0, 6, 0);
+
+  arenaBorder.rotation.z += 0.004;
+
+  const pos = particles.geometry.attributes.position.array;
+  for (let i = 1; i < pos.length; i += 3) {
+    pos[i] += 0.02;
+    if (pos[i] > 18) pos[i] = 0;
+  }
+  particles.geometry.attributes.position.needsUpdate = true;
+
+  renderer.render(scene, camera);
+}
+animate();
+
+window.addEventListener('resize', () => {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+});
+let activeIdx = 0;
+const progressList = peaksData.map(() => 0);
+
+const mountainSelectEl = document.getElementById('mountainSelect');
+const mountainTitleEl = document.getElementById('mountainTitle');
+const mountainRankEl = document.getElementById('mountainRank');
+const mountainOutfitEl = document.getElementById('mountainOutfit');
+const mountainDescEl = document.getElementById('mountainDesc');
+const progressBarEl = document.getElementById('progressBar');
+const progressTextEl = document.getElementById('progressText');
+const trainBtnEl = document.getElementById('trainBtn');
+const logEl = document.getElementById('log');
+
+// Gắn marker/nhãn người chơi online lên từng ngọn núi 3D
+const peakMarkers = peaks.map(p => {
+  const marker = new THREE.Mesh(
+    new THREE.OctahedronGeometry(0.32, 0),
+    new THREE.MeshBasicMaterial({ color: 0xffe58f })
+  );
+  marker.position.set(0, p.data.height + 2.65, 0);
+  marker.visible = false;
+  p.peakGroup.add(marker);
+  return marker;
+});
+
+function sync3DWithMultiplayer(players = []) {
+  const list = Array.isArray(players) ? players : [];
+  peaks.forEach((p, idx) => {
+    const here = list.filter(pl => Number(pl.mountain) === idx);
+    peakMarkers[idx].visible = here.length > 0;
+    if (here.length > 0) {
+      // Nếu có người chơi ở đỉnh này, đổi màu marker theo người đầu tiên
+      const colorHex = here[0].id === window.mpSelf?.id ? 0x7ef9a8 : 0xffd166;
+      peakMarkers[idx].material.color.setHex(colorHex);
+    }
+  });
+}
+
+function selectPeak(idx, emitMove = true) {
+  activeIdx = idx;
+  renderUI();
+  const d = peaksData[activeIdx];
+  if (logEl) logEl.textContent = `Đã chuyển tầm nhìn tới ${d.mountainName}.`;
+  if (emitMove && window.mpSocket?.connected) {
+    window.mpSocket.emit("player:move", { mountain: activeIdx });
+  }
+}
+
+if (mountainSelectEl) {
+  peaksData.forEach((d, idx) => {
+    const btn = document.createElement('button');
+    btn.textContent = `${idx + 1}`;
+    btn.title = d.mountainName;
+    btn.style.borderColor = d.cloudColor;
+    btn.addEventListener('click', () => selectPeak(idx, true));
+    mountainSelectEl.appendChild(btn);
+  });
+}
+
+function renderUI() {
+  const d = peaksData[activeIdx];
+  const prog = progressList[activeIdx];
+
+  document.documentElement.style.setProperty('--cloud', d.cloudColor);
+  if (mountainTitleEl) mountainTitleEl.textContent = `${d.mountainName}`;
+  if (mountainRankEl) mountainRankEl.textContent = d.rank;
+  if (mountainOutfitEl) mountainOutfitEl.textContent = `Tiên Y: ${d.outfitName}`;
+  if (mountainDescEl) mountainDescEl.textContent = d.desc;
+
+  if (progressBarEl) progressBarEl.style.width = `${prog}%`;
+  if (progressTextEl) progressTextEl.textContent = `${prog}%`;
+  if (trainBtnEl) {
+    trainBtnEl.disabled = prog >= 100;
+    trainBtnEl.textContent = prog >= 100 ? 'Đã viên mãn đỉnh này' : 'Tu Luyện (+25%)';
+  }
+
+  activeLight.color.set(d.cloudColor);
+  pMat.color.set(d.cloudColor);
+
+  if (mountainSelectEl) {
+    Array.from(mountainSelectEl.children).forEach((b, idx) => {
+      b.classList.toggle('active', idx === activeIdx);
+    });
+  }
+}
+
+if (trainBtnEl) {
+  trainBtnEl.addEventListener('click', () => {
+    const d = peaksData[activeIdx];
+    progressList[activeIdx] = Math.min(100, progressList[activeIdx] + 25);
+    if (logEl) {
+      logEl.textContent = `Hấp thu linh khí tại ${d.mountainName} — Tiến độ: ${progressList[activeIdx]}%.`;
+      if (progressList[activeIdx] === 100 && activeIdx < peaksData.length - 1) {
+        logEl.textContent = `${d.mountainName} đã viên mãn! Có thể chuyển lên ngọn thứ ${activeIdx + 2}.`;
+      }
+    }
+    renderUI();
+  });
+}
+
+// Lắng nghe cập nhật người chơi từ client-multiplayer.js (nếu có)
+window.addEventListener("mp:playersUpdated", e => {
+  sync3DWithMultiplayer(e.detail || []);
+});
+
+renderUI();
+
+let camAngle = 0;
+function animate() {
+  requestAnimationFrame(animate);
+  const t = Date.now() * 0.002;
+
+  peaks.forEach((p, idx) => {
+    p.cloud.position.y = p.data.height + 0.45 + Math.sin(t * 0.8 + idx) * 0.13;
+    p.cloud.rotation.y += 0.0025;
+
+    p.cultivator.position.y = p.data.height + 0.95 + Math.sin(t * 1.1 + idx) * 0.09;
+    if (p.ring.visible) p.ring.rotation.z -= 0.015;
+
+    if (peakMarkers[idx].visible) {
+      peakMarkers[idx].rotation.y += 0.03;
+      peakMarkers[idx].position.y = p.data.height + 2.65 + Math.sin(t * 1.5 + idx) * 0.12;
+    }
   });
 
   const cur = peaks[activeIdx];
