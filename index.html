@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vấn Đạo Đại Sơn - Tiên Sơn · Vạn Bảo Các · Tàng Kinh Các</title>
+  <title>Vấn Đạo Đại Sơn - Đào Bảo · Độ Kiếp · Sinh Tử PK</title>
   <style>
     * {
       box-sizing: border-box;
@@ -22,7 +22,7 @@
 
     header {
       text-align: center;
-      padding: 36px 15px 18px;
+      padding: 34px 15px 16px;
     }
 
     header h1 {
@@ -30,7 +30,7 @@
       color: #e9c879;
       letter-spacing: 5px;
       text-shadow: 0 0 22px #d6a94c;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     header p {
@@ -39,16 +39,100 @@
     }
 
     .container {
-      width: min(1240px, 95%);
+      width: min(1260px, 95%);
       margin: auto;
       padding-bottom: 60px;
+    }
+
+    /* ===== THANH TRẠNG THÁI TU SĨ & ADMIN HACK ===== */
+    .status-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      background: rgba(20, 17, 32, 0.92);
+      border: 1px solid #8d754d;
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 22px;
+    }
+
+    .stat-box {
+      background: #12101d;
+      border: 1px solid #493c28;
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .stat-box span {
+      display: block;
+      font-size: 12px;
+      color: #b7ab96;
+    }
+
+    .stat-box strong {
+      font-size: 16px;
+      color: #f1d58d;
+    }
+
+    .exp-bar {
+      width: 100%;
+      height: 10px;
+      background: #2b263b;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+
+    .exp-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #5de0c3, #f4d17c);
+      transition: width 0.3s;
+    }
+
+    .admin-panel {
+      margin-bottom: 26px;
+      padding: 16px;
+      border: 1px dashed #e9c879;
+      border-radius: 16px;
+      background: rgba(34, 24, 48, 0.85);
+    }
+
+    .admin-panel h3 {
+      color: #ffd97d;
+      font-size: 16px;
+      margin-bottom: 10px;
+      letter-spacing: 1px;
+    }
+
+    .admin-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .admin-btns button {
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid #b99758;
+      background: #271f38;
+      color: #f5e9ca;
+      font-weight: bold;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .admin-btns button:hover,
+    .admin-btns button.active-hack {
+      background: #e9c879;
+      color: #17121b;
     }
 
     /* ===== KHUNG SÂN THI ĐẤU & 7 NGỌN NÚI 3D ===== */
     .stage-3d-wrap {
       position: relative;
       width: 100%;
-      height: 500px;
+      height: 480px;
       border: 1px solid #8d754d;
       border-radius: 20px;
       overflow: hidden;
@@ -67,12 +151,85 @@
       top: 14px;
       left: 14px;
       z-index: 5;
-      background: rgba(17, 17, 29, 0.85);
+      background: rgba(17, 17, 29, 0.88);
       border: 1px solid #8d754d;
       border-radius: 10px;
       padding: 8px 14px;
       font-size: 13px;
       color: #f1d58d;
+    }
+
+    /* ===== KHU ĐÀO BẢO & CƯỚP BẢO 3S ===== */
+    .dig-section {
+      margin-top: 32px;
+      padding: 24px;
+      border: 1px solid #8d754d;
+      border-radius: 18px;
+      background: linear-gradient(145deg, #211b31, #0b0b16);
+      text-align: center;
+    }
+
+    .dig-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin: 16px 0;
+    }
+
+    .dig-btn {
+      padding: 13px 22px;
+      border-radius: 10px;
+      border: 0;
+      font-weight: bold;
+      cursor: pointer;
+      background: linear-gradient(90deg, #c69c50, #f3df9e);
+      color: #1b1422;
+      font-size: 14px;
+    }
+
+    .rob-btn {
+      padding: 13px 20px;
+      border-radius: 10px;
+      border: 1px solid #ff7b7b;
+      font-weight: bold;
+      cursor: pointer;
+      background: #3a1420;
+      color: #ffd1d1;
+      font-size: 14px;
+    }
+
+    .rob-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .liar-btn {
+      padding: 13px 22px;
+      border-radius: 10px;
+      border: 1px solid #ff4d4d;
+      font-weight: bold;
+      cursor: pointer;
+      background: linear-gradient(90deg, #7a1122, #d92638);
+      color: #fff3b0;
+      font-size: 14px;
+    }
+
+    .liar-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .countdown-box {
+      margin: 12px auto 0;
+      max-width: 540px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: #141222;
+      border: 1px solid #67553b;
+      color: #f4d98a;
+      font-size: 14px;
+      line-height: 1.6;
     }
 
     /* ===== BẢN ĐỒ THẤT ĐẠI TIÊN SƠN ===== */
@@ -102,7 +259,7 @@
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
       gap: 12px;
-      margin-bottom: 24px;
+      margin-bottom: 20px;
     }
 
     .peak-card {
@@ -115,47 +272,102 @@
       transition: 0.3s;
     }
 
-    .peak-card:hover {
-      transform: translateY(-5px);
-      border-color: var(--cloud);
-      box-shadow: 0 0 18px var(--cloud);
-    }
-
     .peak-card.active {
       border-color: var(--cloud);
-      box-shadow: 0 0 22px var(--cloud);
+      box-shadow: 0 0 20px var(--cloud);
       background: linear-gradient(145deg, #322b47, #171525);
     }
 
-    .peak-card .num {
-      font-size: 12px;
-      color: #c5b58e;
-      margin-bottom: 4px;
+    .peak-card .num { font-size: 12px; color: #c5b58e; margin-bottom: 4px; }
+    .peak-card .m-name { color: var(--cloud); font-weight: bold; font-size: 15px; margin-bottom: 4px; }
+    .peak-card .m-robe { font-size: 12px; color: #dcd3c0; }
+
+    /* ===== ĐỘ KIẾP ĐÀI ===== */
+    .tribulation {
+      margin-top: 35px;
+      padding: 25px;
+      border: 1px solid #75618e;
+      border-radius: 18px;
+      background: radial-gradient(ellipse at 50% 20%, #34304e, #11101c 65%);
+      overflow: hidden;
+      text-align: center;
     }
 
-    .peak-card .m-name {
-      color: var(--cloud);
-      font-weight: bold;
-      font-size: 15px;
-      margin-bottom: 4px;
-    }
-
-    .peak-card .m-robe {
-      font-size: 12px;
-      color: #dcd3c0;
-    }
-
-    .mountain-detail {
-      padding: 22px;
-      border: 1px solid #9e8051;
+    .tribulation-sky {
+      height: 220px;
+      position: relative;
+      overflow: hidden;
       border-radius: 14px;
-      background: #171525;
-      line-height: 1.8;
+      background: linear-gradient(#11172c, #29233d, #171525);
     }
 
-    .mountain-detail h2 {
-      color: var(--cloud, #e9c879);
-      margin-bottom: 6px;
+    .dark-cloud {
+      position: absolute;
+      width: 190px;
+      height: 90px;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-radius: 50%;
+      background: radial-gradient(ellipse, #696477, #252436 65%, transparent);
+      filter: blur(8px);
+      animation: cloudGather 3s infinite alternate;
+    }
+
+    @keyframes cloudGather {
+      from { transform: translateX(-70%) scale(0.9); }
+      to { transform: translateX(-30%) scale(1.2); }
+    }
+
+    .lightning {
+      position: absolute;
+      top: 70px;
+      left: 50%;
+      font-size: 85px;
+      color: #a9e9ff;
+      opacity: 0;
+      transform: translateX(-50%);
+      text-shadow: 0 0 15px #8bdfff, 0 0 35px #fff;
+      pointer-events: none;
+    }
+
+    .lightning.strike {
+      animation: thunderStrike 0.7s ease-out;
+    }
+
+    @keyframes thunderStrike {
+      0% { opacity: 0; transform: translate(-50%, -30px) scale(0.5); }
+      15% { opacity: 1; }
+      35% { opacity: 1; transform: translate(-50%, 30px) scale(1.4); }
+      100% { opacity: 0; transform: translate(-50%, 100px) scale(0.7); }
+    }
+
+    .tribulation-cultivator {
+      position: absolute;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 65px;
+      filter: drop-shadow(0 0 15px #b4a5ff);
+      z-index: 2;
+    }
+
+    .tribulation-ring {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: 145px;
+      height: 35px;
+      transform: translateX(-50%);
+      border: 2px solid #9c83ff;
+      border-radius: 50%;
+      box-shadow: 0 0 20px #a88cff;
+    }
+
+    .tribulation-status {
+      color: #d6c8ff;
+      line-height: 1.8;
+      margin: 15px 0;
     }
 
     .cultivation-bar {
@@ -180,7 +392,7 @@
       background: linear-gradient(90deg, #c69c50, #f3df9e);
       color: #211629;
       border: 0;
-      padding: 12px 22px;
+      padding: 11px 18px;
       border-radius: 8px;
       cursor: pointer;
       font-weight: bold;
@@ -191,16 +403,9 @@
       cursor: not-allowed;
     }
 
-    #statusLog {
-      margin-top: 12px;
-      color: #f1d58d;
-      font-style: italic;
-      font-size: 14px;
-    }
-
-    /* ===== KHO BÁU VÀ CÔNG PHÁP ===== */
+    /* ===== KHO BÁU & CÔNG PHÁP ===== */
     .inventory-section {
-      margin-top: 40px;
+      margin-top: 36px;
       padding: 24px;
       border: 1px solid #8d754d;
       border-radius: 18px;
@@ -217,7 +422,7 @@
     .section-description {
       text-align: center;
       color: #aaa0b8;
-      margin: 8px 0 25px;
+      margin: 8px 0 22px;
     }
 
     .item-grid {
@@ -226,58 +431,29 @@
       gap: 13px;
     }
 
-    .item-card {
+    .item-card, .technique-card {
       border: 1px solid var(--rarity);
       background: linear-gradient(145deg, #29243a, #11101b);
       border-radius: 12px;
       padding: 15px 10px;
       text-align: center;
-      transition: 0.25s;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
     }
 
-    .item-card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 0 17px var(--rarity);
-    }
-
     .item-icon {
-      font-size: 36px;
+      font-size: 34px;
       margin-bottom: 8px;
       filter: drop-shadow(0 0 8px var(--rarity));
     }
 
-    .item-card h3 {
-      color: var(--rarity);
-      font-size: 15px;
-      min-height: 36px;
-      margin: 6px 0;
-    }
+    .rarity-label { color: var(--rarity); font-size: 12px; font-weight: bold; }
+    .item-card h3, .technique-card h3 { color: var(--rarity); font-size: 15px; margin: 6px 0; }
+    .item-card p, .technique-card p { color: #c5b9a5; font-size: 12px; line-height: 1.5; margin: 4px 0; }
+    .item-value { color: #f4d58e; font-weight: bold; }
 
-    .item-card p {
-      color: #c5b9a5;
-      font-size: 12px;
-      line-height: 1.5;
-      margin: 4px 0;
-    }
-
-    .rarity-label {
-      color: var(--rarity);
-      font-size: 12px;
-      font-weight: bold;
-    }
-
-    .item-value {
-      color: #f4d58e;
-      font-weight: bold;
-    }
-
-    .item-card button,
-    .technique-card button,
-    .filter-bar button,
-    .reset-btn {
+    .item-card button, .technique-card button, .filter-bar button {
       font-size: 12px;
       padding: 9px 10px;
       border-radius: 7px;
@@ -286,16 +462,8 @@
       cursor: pointer;
       background: var(--rarity, #c69c50);
       color: #17121b;
-    }
-
-    .item-card button {
-      width: 100%;
       margin-top: 8px;
-    }
-
-    .item-card button:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
+      width: 100%;
     }
 
     .filter-bar {
@@ -303,7 +471,7 @@
       justify-content: center;
       flex-wrap: wrap;
       gap: 8px;
-      margin: 20px 0;
+      margin: 18px 0;
     }
 
     .filter-bar button {
@@ -319,151 +487,225 @@
       color: #17121b;
     }
 
-    .technique-card {
-      position: relative;
-      border: 1px solid var(--rarity);
-      border-radius: 14px;
-      padding: 18px;
-      background: linear-gradient(145deg, #282239, #10101b);
+    /* ===== SINH TỬ ĐẤU PHÁP (PK) ===== */
+    .duel-section {
+      margin-top: 35px;
+      padding: 24px;
+      border: 1px solid #a47b4e;
+      border-radius: 18px;
+      background: linear-gradient(145deg, #1d1a2b, #0b0d17);
+    }
+
+    .pk-banner {
       text-align: center;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .technique-card h3 {
-      color: var(--rarity);
-      margin: 6px 0;
-    }
-
-    .technique-card p {
-      color: #c9c0b1;
-      line-height: 1.5;
-      font-size: 13px;
-      margin: 4px 0;
-    }
-
-    .technique-card button {
-      width: 100%;
-      margin-top: 10px;
-    }
-
-    .combat-area {
-      margin-top: 28px;
-      padding: 22px;
-      background: #0c101e;
-      border: 1px solid #a27b4b;
-      border-radius: 14px;
-    }
-
-    .enemy {
-      text-align: center;
-      font-size: 65px;
-      animation: enemyFloat 2.5s infinite ease-in-out;
-    }
-
-    @keyframes enemyFloat {
-      50% { transform: translateY(-9px); }
-    }
-
-    .enemy-hp {
-      height: 14px;
-      background: #38232d;
-      border-radius: 20px;
-      overflow: hidden;
-      margin: 12px 0;
-    }
-
-    .enemy-hp-fill {
-      height: 100%;
-      width: 100%;
-      background: linear-gradient(90deg, #e83c4b, #ffb05e);
-      transition: width 0.4s;
-    }
-
-    .combat-actions {
-      display: flex;
-      justify-content: center;
-      margin-top: 12px;
-    }
-
-    .reset-btn {
-      background: linear-gradient(90deg, #c69c50, #f3df9e);
-      color: #211629;
-      padding: 10px 18px;
-      font-size: 13px;
-    }
-
-    #battleLog {
-      background: #171525;
-      padding: 12px;
-      border-radius: 8px;
-      color: #dfd1ae;
-      min-height: 55px;
-      margin-top: 15px;
-      line-height: 1.6;
-    }
-
-    @keyframes skillFlash {
-      0% { opacity: 0; transform: scale(0.5); }
-      30% { opacity: 1; transform: scale(1.3); }
-      100% { opacity: 1; transform: scale(1); }
-    }
-
-    .skill-flash {
-      animation: skillFlash 0.7s ease-out;
-      color: var(--rarity);
+      padding: 10px 14px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+      background: #24192e;
+      border: 1px solid #8d754d;
+      color: #f5d68c;
       font-weight: bold;
     }
 
-    footer {
-      text-align: center;
-      color: #8d806c;
-      padding: 25px;
+    .pk-banner.active-pk {
+      background: #47111b;
+      border-color: #ff4d4d;
+      color: #ffd6d6;
     }
+
+    .duel-arena {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+      align-items: center;
+      min-height: 240px;
+      padding: 20px 10px;
+      overflow: hidden;
+      border-radius: 14px;
+      background: radial-gradient(ellipse at center, #3a304a, #111322 75%);
+    }
+
+    .duelist { text-align: center; position: relative; z-index: 2; }
+    .duelist .avatar { font-size: 65px; display: inline-block; transition: 0.2s; }
+    .duelist.hit .avatar { animation: duelHit 0.45s; }
+
+    @keyframes duelHit {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-13px) rotate(-10deg); }
+      75% { transform: translateX(13px) rotate(10deg); }
+    }
+
+    .duelist h3 { color: #e9d29c; font-size: 15px; margin-top: 6px; }
+    .duel-hp, .duel-mp {
+      height: 12px;
+      margin: 7px 0;
+      border-radius: 20px;
+      overflow: hidden;
+      background: #393244;
+    }
+
+    .duel-hp-fill { height: 100%; background: linear-gradient(90deg, #a91e36, #ff6464); transition: width 0.4s; }
+    .duel-mp-fill { height: 100%; background: linear-gradient(90deg, #2354c7, #64d8ff); transition: width 0.4s; }
+
+    .duel-effects {
+      min-height: 55px;
+      text-align: center;
+      font-size: 28px;
+      color: #f5d68c;
+      text-shadow: 0 0 15px currentColor;
+      margin: 10px 0;
+    }
+
+    .duel-controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .duel-controls select {
+      width: 100%;
+      padding: 11px;
+      border-radius: 8px;
+      background: #211e31;
+      color: #f5e9ca;
+      border: 1px solid #806a4a;
+      margin-top: 4px;
+    }
+
+    .duel-log {
+      margin-top: 18px;
+      padding: 15px;
+      min-height: 95px;
+      max-height: 220px;
+      overflow-y: auto;
+      line-height: 1.8;
+      border-radius: 10px;
+      background: #0c0c17;
+      color: #d7c9a9;
+    }
+
+    footer { text-align: center; color: #8d806c; padding: 25px; }
   </style>
 </head>
 <body>
   <header>
     <h1>VẤN ĐẠO ĐẠI SƠN</h1>
-    <p>THẤT ĐẠI TIÊN SƠN · VẠN BẢO CÁC · TÀNG KINH CÁC</p>
+    <p>ĐÀO BẢO TRANH ĐOẠT · ĐỘ KIẾP THÀNH TIÊN · SINH TỬ QUYẾT ĐẤU</p>
   </header>
 
   <main class="container">
+    <!-- TRẠNG THÁI TU SĨ -->
+    <section class="status-bar">
+      <div class="stat-box">
+        <span>Cảnh giới / Cấp độ</span>
+        <strong id="playerLevelText">Cấp 1 · Luyện Khí</strong>
+      </div>
+      <div class="stat-box">
+        <span>Kinh nghiệm (EXP)</span>
+        <strong id="playerExpText">0 / 100</strong>
+        <div class="exp-bar"><div class="exp-fill" id="playerExpBar"></div></div>
+      </div>
+      <div class="stat-box">
+        <span>Linh thạch</span>
+        <strong id="spiritStoneText">100</strong>
+      </div>
+      <div class="stat-box">
+        <span>Số lần bị cướp bảo</span>
+        <strong id="robCountText">0 / 3 lần</strong>
+      </div>
+      <div class="stat-box">
+        <span>Trạng thái PK</span>
+        <strong id="pkStatusText">Bình thường</strong>
+      </div>
+    </section>
+
+    <!-- BẢNG ADMIN HACK -->
+    <section class="admin-panel">
+      <h3>🛠️ ADMIN HACK THOẢI MÁI</h3>
+      <div class="admin-btns">
+        <button onclick="adminAddExp()">+500 EXP (Đủ điều kiện Độ Kiếp)</button>
+        <button onclick="adminAddStones()">+100.000 Linh Thạch &amp; Vật Phẩm</button>
+        <button id="hackTribBtn" onclick="adminToggleTribLuck()">100% Độ Kiếp Thành Công: TẮT</button>
+        <button id="hackGodBtn" onclick="adminToggleGodMode()">Bất Tử / Full HP-MP: TẮT</button>
+        <button onclick="adminUnlockPunish()">Mở Khóa "Lão Tử Liều Với Ngươi"</button>
+        <button onclick="triggerSoulVanish('Admin ép thần hồn tiêu tán')">Test Thần Hồn Tiêu Tán</button>
+      </div>
+    </section>
+
     <!-- SÂN THI ĐẤU & 7 NGỌN NÚI 3D -->
     <div class="stage-3d-wrap">
-      <div class="stage-badge" id="stageBadge">Sân Thi Đấu Trung Tâm · 7 Tiên Sơn Tọa Thiền</div>
+      <div class="stage-badge" id="stageBadge">7 Tiên Sơn · Tu sĩ đang quan sát</div>
       <div id="canvas3d"></div>
     </div>
+
+    <!-- KHU ĐÀO BẢO, 3S CƯỚP BẢO & TRỪNG PHẠT -->
+    <section class="dig-section">
+      <h2 class="section-heading">⛏️ ĐÀO BẢO &amp; TRỪNG PHẠT</h2>
+      <p class="section-description">
+        Xác suất bảo vật từ thấp đến cao · Đào trúng có 3s cho tu sĩ cấp cao hơn cướp · Bị cướp quá 3 lần mở "Lão tử liều với ngươi"
+      </p>
+
+      <div class="dig-actions">
+        <button class="dig-btn" onclick="digTreasure()">⛏️ ĐÀO BẢO (+EXP)</button>
+        <button class="rob-btn" id="robBtn" onclick="robByHigherCultivator()" disabled>
+          🗡️ TU SĨ CẤP CAO CƯỚP BẢO (3s)
+        </button>
+        <button class="liar-btn" id="liarBtn" onclick="activateLiarPK()" disabled>
+          🔥 LÃO TỬ LIỀU VỚI NGƯƠI (BẬT PK)
+        </button>
+      </div>
+
+      <div class="countdown-box" id="digLog">
+        Chưa có bảo vật nào vừa được đào lên. Bấm <b>ĐÀO BẢO</b> để bắt đầu!
+      </div>
+    </section>
 
     <!-- BẢN ĐỒ THẤT ĐẠI TIÊN SƠN -->
     <section class="map-section">
       <h2 class="map-title">BẢN ĐỒ THẤT ĐẠI TIÊN SƠN</h2>
-      <p class="map-subtitle">Mỗi đỉnh núi có một đám mây linh khí và tu sĩ tọa thiền riêng</p>
-
+      <p class="map-subtitle">Khi PK nổ ra, toàn bộ tu sĩ trên 7 đỉnh núi sẽ tập trung ánh nhìn về hai người quyết đấu</p>
       <div class="peak-tabs" id="peakTabs"></div>
+    </section>
 
-      <div class="mountain-detail" id="mountainDetail">
-        <h2 id="detailTitle"></h2>
-        <p id="detailRank"></p>
-        <p id="detailOutfit"></p>
-        <p id="detailDesc"></p>
+    <!-- ĐỘ KIẾP ĐÀI -->
+    <section class="tribulation">
+      <h2 class="section-heading">⚡ ĐỘ KIẾP ĐÀI ⚡</h2>
+      <p class="section-description">
+        Đủ EXP sẽ bước vào độ kiếp · Khởi đầu 80% thành công / 20% thất bại · Tỷ lệ thất bại tăng dần theo cấp
+      </p>
 
-        <div class="cultivation-bar">
-          <div class="cultivation-progress" id="progressBar"></div>
-        </div>
-        <div id="progressText">Độ cảm ngộ: 0%</div>
-
-        <button class="train-button" id="trainBtn">Tu Luyện Trên Đỉnh Này (+25%)</button>
-        <div id="statusLog">Hãy chọn một ngọn núi hoặc bấm Tu Luyện.</div>
+      <div class="tribulation-sky" id="tribulationSky">
+        <div class="dark-cloud"></div>
+        <div class="lightning" id="lightning">ϟ</div>
+        <div class="tribulation-ring"></div>
+        <div class="tribulation-cultivator" id="tribulationAvatar">🧘</div>
       </div>
+
+      <div class="tribulation-status" id="tribulationStatus">
+        Tu sĩ đang điều tức, chờ tích lũy đủ EXP để vượt kiếp.
+      </div>
+
+      <div class="cultivation-bar">
+        <div class="cultivation-progress" id="tribulationProgress"></div>
+      </div>
+
+      <p id="tribulationCount">Cấp hiện tại: 1 · Tỷ lệ thất bại: 20% | Thành công: 80%</p>
+
+      <button class="train-button" id="startTribulation" onclick="startTribulation()">
+        ☁️ KÍCH HOẠT THIÊN KIẾP
+      </button>
+
+      <button class="train-button" id="resistTribulation" onclick="resistTribulation()" disabled>
+        ⚡ VẬN CÔNG CHỐNG KIẾP
+      </button>
     </section>
 
     <!-- VẠN BẢO CÁC -->
     <section class="inventory-section">
       <h2 class="section-heading">VẠN BẢO CÁC</h2>
-      <p class="section-description">Ba mươi kỳ trân dị bảo · Sáu đại phẩm cấp</p>
-
+      <p class="section-description">Ba mươi kỳ trân dị bảo · Xác suất đào từ thấp đến cao theo phẩm cấp</p>
       <div class="filter-bar" id="itemFilters"></div>
       <div class="item-grid" id="itemGrid"></div>
     </section>
@@ -471,28 +713,75 @@
     <!-- TÀNG KINH CÁC -->
     <section class="inventory-section">
       <h2 class="section-heading">TÀNG KINH CÁC</h2>
-      <p class="section-description">Thập đại chiến đấu công pháp · Một niệm xuất chiêu</p>
+      <p class="section-description">Thập đại chiến đấu công pháp · PK xóa giới hạn công pháp &amp; áp dụng giới hạn cấp công pháp hộ mình</p>
       <div class="item-grid" id="techniqueGrid"></div>
     </section>
 
-    <!-- ĐẤU PHÁP ĐÀI -->
-    <section class="inventory-section combat-area">
-      <h2 class="section-heading">ĐẤU PHÁP ĐÀI</h2>
-      <p class="section-description">Thử nghiệm công pháp và sức mạnh tu luyện</p>
-
-      <div class="enemy" id="enemy">👹</div>
-      <h3 style="text-align:center;color:#e8bd78">Huyền Giáp Yêu Thú</h3>
-      <div class="enemy-hp">
-        <div class="enemy-hp-fill" id="enemyHp"></div>
-      </div>
-      <p style="text-align:center" id="hpText">Sinh lực: 10.000 / 10.000</p>
-      <p style="text-align:center;color:#d4c19b;margin-top:6px">
-        Chọn một công pháp trong Tàng Kinh Các để thi triển.
+    <!-- SINH TỬ ĐẤU PHÁP (PK) -->
+    <section class="duel-section">
+      <h2 class="section-heading">⚔️ SINH TỬ ĐẤU PHÁP ⚔️</h2>
+      <p class="section-description">
+        Đánh đến khi 1 trong 2 thần hồn tiêu tán (HP = 0, EXP = 0, xóa toàn bộ vật phẩm)
       </p>
-      <div class="combat-actions">
-        <button class="reset-btn" onclick="resetEnemy()">Triệu Hồi Yêu Thú Mới</button>
+
+      <div class="pk-banner" id="pkBanner">
+        Chế độ thường · Bị cướp quá 3 lần để kích hoạt "Lão tử liều với ngươi"
       </div>
-      <div id="battleLog">Yêu thú đang chờ khiêu chiến...</div>
+
+      <div class="duel-arena">
+        <div class="duelist" id="playerFighter">
+          <div class="avatar">🧙</div>
+          <h3>Thanh Vân Chân Nhân</h3>
+          <div>HP: <span id="playerHpText">5000/5000</span></div>
+          <div class="duel-hp"><div class="duel-hp-fill" id="playerHpBar"></div></div>
+          <div>MP: <span id="playerMpText">3000/3000</span></div>
+          <div class="duel-mp"><div class="duel-mp-fill" id="playerMpBar"></div></div>
+        </div>
+
+        <div class="duelist" id="enemyFighter">
+          <div class="avatar">👹</div>
+          <h3>Huyền Giáp Yêu Vương (Tu Sĩ Cấp Cao)</h3>
+          <div>HP: <span id="enemyHpText">8000/8000</span></div>
+          <div class="duel-hp"><div class="duel-hp-fill" id="duelEnemyHpBar"></div></div>
+          <div>MP: <span id="enemyMpText">2000/2000</span></div>
+          <div class="duel-mp"><div class="duel-mp-fill" id="enemyMpBar"></div></div>
+        </div>
+      </div>
+
+      <div class="duel-effects" id="duelEffects">⚔️</div>
+
+      <div class="duel-controls">
+        <div>
+          <label>Chọn công pháp</label>
+          <select id="duelTechnique"></select>
+        </div>
+        <div>
+          <label>Giới hạn cấp công pháp hộ mình (đối thủ đánh lên bạn)</label>
+          <select id="selfCapSelect">
+            <option value="Thánh">Tối đa Thánh cấp (không chặn)</option>
+            <option value="Thiên">Chặn trên Thiên cấp</option>
+            <option value="Địa">Chặn trên Địa cấp</option>
+            <option value="Huyền">Chặn trên Huyền cấp</option>
+            <option value="Hoàng">Chặn trên Hoàng cấp</option>
+            <option value="Phàm">Chặn trên Phàm cấp</option>
+          </select>
+        </div>
+        <div>
+          <label>Chọn vật phẩm</label>
+          <select id="duelItem"></select>
+        </div>
+      </div>
+
+      <div class="duel-controls">
+        <button class="train-button" onclick="playerAttack()">⚔️ THI TRIỂN CÔNG PHÁP</button>
+        <button class="train-button" onclick="playerUseItem()">💎 SỬ DỤNG VẬT PHẨM</button>
+        <button class="train-button" onclick="playerDefend()">🛡️ PHÒNG NGỰ</button>
+        <button class="train-button" onclick="resetDuel()">🔄 KHIÊU CHIẾN LẠI</button>
+      </div>
+
+      <div class="duel-log" id="duelLog">
+        Trận đấu chưa bắt đầu. Hãy chọn công pháp và ra chiêu!
+      </div>
     </section>
   </main>
 
@@ -501,77 +790,15 @@
   <script type="module">
     import * as THREE from 'https://unpkg.com/three@0.160.0/build/three.module.js';
 
+    /* ===== DỮ LIỆU 7 TIÊN SƠN & 3D ===== */
     const peaksData = [
-      {
-        name: "Thanh Phong Sơn",
-        rank: "Nhất Phẩm · Phàm Nhân / Luyện Khí",
-        outfit: "Thanh Y (Phàm phẩm)",
-        cloud: "#b8a18a",
-        mountainLight: "#544842",
-        mountainDark: "#242026",
-        height: 4.6,
-        desc: "Ngọn núi mở đầu giữa làn gió nhẹ, giúp dẫn khí nhập thể và ổn định tâm thần."
-      },
-      {
-        name: "Linh Vân Đỉnh",
-        rank: "Nhị Phẩm · Trúc Cơ Kỳ",
-        outfit: "Linh Vân Bào (Hoàng phẩm)",
-        cloud: "#e3bd56",
-        mountainLight: "#6b5729",
-        mountainDark: "#2a2419",
-        height: 5.5,
-        desc: "Linh vân tụ hội quanh đỉnh, hỗ trợ trúc cơ vững chắc và chống lại hàn nhiệt."
-      },
-      {
-        name: "Huyền Băng Sơn",
-        rank: "Tam Phẩm · Kim Đan Kỳ",
-        outfit: "Huyền Thiên Y (Huyền phẩm)",
-        cloud: "#64a9dc",
-        mountainLight: "#2e5982",
-        mountainDark: "#162436",
-        height: 6.4,
-        desc: "Sơn thể sừng sững trong sương xanh, tôi luyện đạo tâm và ngưng tụ kim đan."
-      },
-      {
-        name: "Tử Tiêu Phong",
-        rank: "Tứ Phẩm · Nguyên Anh Kỳ",
-        outfit: "Tử Kim Chiến Bào (Địa phẩm)",
-        cloud: "#bc83e8",
-        mountainLight: "#55327a",
-        mountainDark: "#231733",
-        height: 7.3,
-        desc: "Tử khí cuộn trào quanh đỉnh, rèn luyện sát phạt chi ý và linh thuẫn hộ thể."
-      },
-      {
-        name: "Cửu Thiên Sơn",
-        rank: "Ngũ Phẩm · Hóa Thần Kỳ",
-        outfit: "Cửu Thiên Tiên Y (Thiên phẩm)",
-        cloud: "#f4d98a",
-        mountainLight: "#7c6532",
-        mountainDark: "#2e2514",
-        height: 8.2,
-        desc: "Đón nhật nguyệt tinh hoa, giúp nguyên thần hòa hợp cùng thiên địa pháp tắc."
-      },
-      {
-        name: "Vạn Đạo Sơn",
-        rank: "Lục Phẩm · Đại La Chân Tiên",
-        outfit: "Vạn Đạo Tiên Bào (Tiên phẩm)",
-        cloud: "#8ad9e8",
-        mountainLight: "#2f6a7a",
-        mountainDark: "#152930",
-        height: 9.1,
-        desc: "Tiên quang lưu chuyển như dải ngân hà, dung hợp vạn đạo quy nhất."
-      },
-      {
-        name: "Hỗn Độn Đỉnh",
-        rank: "Thất Phẩm · Thánh Hoàng Cảnh",
-        outfit: "Hỗn Độn Thánh Hoàng Bào (Thánh phẩm)",
-        cloud: "#ffbd65",
-        mountainLight: "#855224",
-        mountainDark: "#2e1d10",
-        height: 10.0,
-        desc: "Đỉnh cao tối thượng giữa biển mây hỗn độn, uy áp trấn áp vạn cổ."
-      }
+      { name: "Thanh Phong Sơn", outfit: "Thanh Y", cloud: "#b8a18a", light: "#544842", dark: "#242026", h: 4.6 },
+      { name: "Linh Vân Đỉnh", outfit: "Linh Vân Bào", cloud: "#e3bd56", light: "#6b5729", dark: "#2a2419", h: 5.5 },
+      { name: "Huyền Băng Sơn", outfit: "Huyền Thiên Y", cloud: "#64a9dc", light: "#2e5982", dark: "#162436", h: 6.4 },
+      { name: "Tử Tiêu Phong", outfit: "Tử Kim Chiến Bào", cloud: "#bc83e8", light: "#55327a", dark: "#231733", h: 7.3 },
+      { name: "Cửu Thiên Sơn", outfit: "Cửu Thiên Tiên Y", cloud: "#f4d98a", light: "#7c6532", dark: "#2e2514", h: 8.2 },
+      { name: "Vạn Đạo Sơn", outfit: "Vạn Đạo Tiên Bào", cloud: "#8ad9e8", light: "#2f6a7a", dark: "#152930", h: 9.1 },
+      { name: "Hỗn Độn Đỉnh", outfit: "Hỗn Độn Thánh Hoàng Bào", cloud: "#ffbd65", light: "#855224", dark: "#2e1d10", h: 10.0 }
     ];
 
     const container = document.getElementById('canvas3d');
@@ -579,12 +806,7 @@
     scene.background = new THREE.Color(0x090a14);
     scene.fog = new THREE.FogExp2(0x090a14, 0.016);
 
-    const camera = new THREE.PerspectiveCamera(
-      55,
-      container.clientWidth / container.clientHeight,
-      0.1,
-      200
-    );
+    const camera = new THREE.PerspectiveCamera(55, container.clientWidth / container.clientHeight, 0.1, 200);
     camera.position.set(0, 13, 27);
     camera.lookAt(0, 5.5, 0);
 
@@ -597,23 +819,12 @@
     sun.position.set(14, 24, 16);
     scene.add(sun);
 
-    const spotLight = new THREE.PointLight(0xf1d58d, 5, 20);
-    scene.add(spotLight);
-
     const arena = new THREE.Mesh(
       new THREE.CylinderGeometry(7.2, 8.2, 0.6, 48),
       new THREE.MeshStandardMaterial({ color: 0x171525, roughness: 0.75 })
     );
     arena.position.y = -0.3;
     scene.add(arena);
-
-    const arenaRing = new THREE.Mesh(
-      new THREE.RingGeometry(5.2, 5.5, 64),
-      new THREE.MeshBasicMaterial({ color: 0xf1d58d, side: THREE.DoubleSide })
-    );
-    arenaRing.rotation.x = -Math.PI / 2;
-    arenaRing.position.y = 0.02;
-    scene.add(arenaRing);
 
     function makeCloud(colorHex, scale = 1) {
       const g = new THREE.Group();
@@ -633,16 +844,11 @@
       return g;
     }
 
-    function makeCultivator(colorHex, idx) {
+    function makeCultivator(colorHex) {
       const g = new THREE.Group();
       const hex = new THREE.Color(colorHex);
-      const robeMat = new THREE.MeshStandardMaterial({
-        color: hex,
-        emissive: hex.clone().multiplyScalar(idx === 0 ? 0.02 : 0.22),
-        roughness: 0.45
-      });
-      const trimMat = new THREE.MeshStandardMaterial({ color: 0xe9c879, roughness: 0.3 });
-      const skinMat = new THREE.MeshStandardMaterial({ color: 0xf1c7a5, roughness: 0.6 });
+      const robeMat = new THREE.MeshStandardMaterial({ color: hex, emissive: hex.clone().multiplyScalar(0.18), roughness: 0.45 });
+      const headMat = new THREE.MeshStandardMaterial({ color: 0xf1c7a5, roughness: 0.6 });
       const hairMat = new THREE.MeshStandardMaterial({ color: 0x151520, roughness: 0.5 });
 
       const lower = new THREE.Mesh(new THREE.CylinderGeometry(0.4, 0.75, 0.46, 20), robeMat);
@@ -653,174 +859,98 @@
       upper.position.y = 0.75;
       g.add(upper);
 
-      const belt = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.34, 0.09, 18), trimMat);
-      belt.position.y = 0.52;
-      g.add(belt);
-
-      const head = new THREE.Mesh(new THREE.SphereGeometry(0.21, 20, 20), skinMat);
+      const head = new THREE.Mesh(new THREE.SphereGeometry(0.21, 20, 20), headMat);
       head.position.y = 1.25;
       g.add(head);
-
-      const hair = new THREE.Mesh(new THREE.SphereGeometry(0.22, 20, 14, 0, Math.PI * 2, 0, Math.PI * 0.58), hairMat);
-      hair.position.y = 1.28;
-      hair.rotation.x = -0.2;
-      g.add(hair);
 
       const knot = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.09, 0.14, 14), hairMat);
       knot.position.set(0, 1.5, -0.04);
       g.add(knot);
-
-      const ring = new THREE.Mesh(
-        new THREE.TorusGeometry(0.52, 0.02, 12, 60),
-        new THREE.MeshBasicMaterial({ color: hex })
-      );
-      ring.position.set(0, 1.02, -0.28);
-      ring.visible = idx > 0;
-      g.add(ring);
-
-      return { g, ring };
+      return g;
     }
 
     const peaks3D = [];
-    const orbitRadius = 12.5;
-
     peaksData.forEach((d, i) => {
       const angle = (i / 7) * Math.PI * 2 - Math.PI / 2;
-      const x = Math.cos(angle) * orbitRadius;
-      const z = Math.sin(angle) * orbitRadius;
+      const x = Math.cos(angle) * 12.5;
+      const z = Math.sin(angle) * 12.5;
 
-      const peakGroup = new THREE.Group();
-      peakGroup.position.set(x, 0, z);
+      const pg = new THREE.Group();
+      pg.position.set(x, 0, z);
 
-      const mountain = new THREE.Mesh(
-        new THREE.CylinderGeometry(1.1, 3.7, d.height, 9),
-        new THREE.MeshStandardMaterial({
-          color: new THREE.Color(d.mountainLight),
-          emissive: new THREE.Color(d.mountainDark).multiplyScalar(0.25),
-          roughness: 0.85,
-          flatShading: true
-        })
+      const mtn = new THREE.Mesh(
+        new THREE.CylinderGeometry(1.1, 3.7, d.h, 9),
+        new THREE.MeshStandardMaterial({ color: new THREE.Color(d.light), emissive: new THREE.Color(d.dark).multiplyScalar(0.25), roughness: 0.85, flatShading: true })
       );
-      mountain.position.y = d.height / 2;
-      peakGroup.add(mountain);
-
-      const snow = new THREE.Mesh(
-        new THREE.ConeGeometry(1.18, d.height * 0.22, 9),
-        new THREE.MeshStandardMaterial({ color: 0xe9edf5, roughness: 0.6, flatShading: true })
-      );
-      snow.position.y = d.height + d.height * 0.08;
-      peakGroup.add(snow);
+      mtn.position.y = d.h / 2;
+      pg.add(mtn);
 
       const cloud = makeCloud(d.cloud, 1.05);
-      cloud.position.y = d.height + 0.45;
-      peakGroup.add(cloud);
+      cloud.position.y = d.h + 0.45;
+      pg.add(cloud);
 
-      const { g: cultivator, ring } = makeCultivator(d.cloud, i);
-      cultivator.position.y = d.height + 0.92;
-      cultivator.lookAt(0, d.height + 0.92, 0);
-      peakGroup.add(cultivator);
+      const cult = makeCultivator(d.cloud);
+      cult.position.y = d.h + 0.92;
+      cult.lookAt(0, d.h + 0.92, 0);
+      pg.add(cult);
 
-      scene.add(peakGroup);
-      peaks3D.push({ x, z, height: d.height, cloud, cultivator, ring });
+      scene.add(pg);
+      peaks3D.push({ h: d.h, cloud, cult });
     });
 
-    let currentIdx = 0;
-    const progress = peaksData.map(() => 0);
+    let pkModeActive = false;
+    let selectedPeak = 0;
 
     const tabsEl = document.getElementById('peakTabs');
-    const detailEl = document.getElementById('mountainDetail');
-    const titleEl = document.getElementById('detailTitle');
-    const rankEl = document.getElementById('detailRank');
-    const outfitEl = document.getElementById('detailOutfit');
-    const descEl = document.getElementById('detailDesc');
-    const barEl = document.getElementById('progressBar');
-    const progTextEl = document.getElementById('progressText');
-    const trainBtn = document.getElementById('trainBtn');
-    const statusLog = document.getElementById('statusLog');
-    const stageBadge = document.getElementById('stageBadge');
-
     peaksData.forEach((d, i) => {
-      const card = document.createElement('div');
-      card.className = 'peak-card';
-      card.style.setProperty('--cloud', d.cloud);
-      card.innerHTML = `
-        <div class="num">Đỉnh ${String(i + 1).padStart(2, '0')}</div>
-        <div class="m-name">${d.name}</div>
-        <div class="m-robe">${d.outfit}</div>
-      `;
-      card.addEventListener('click', () => {
-        currentIdx = i;
-        updateView();
-        statusLog.textContent = `Đã chuyển sang quan sát ${d.name}.`;
-      });
-      tabsEl.appendChild(card);
+      const c = document.createElement('div');
+      c.className = 'peak-card' + (i === 0 ? ' active' : '');
+      c.style.setProperty('--cloud', d.cloud);
+      c.innerHTML = `<div class="num">Đỉnh ${i + 1}</div><div class="m-name">${d.name}</div><div class="m-robe">${d.outfit}</div>`;
+      c.onclick = () => {
+        selectedPeak = i;
+        Array.from(tabsEl.children).forEach((el, idx) => el.classList.toggle('active', idx === i));
+      };
+      tabsEl.appendChild(c);
     });
-
-    function updateView() {
-      const d = peaksData[currentIdx];
-      const p = progress[currentIdx];
-
-      detailEl.style.setProperty('--cloud', d.cloud);
-      titleEl.textContent = `${d.name} — ${d.outfit}`;
-      rankEl.innerHTML = `<b>Cảnh giới:</b> ${d.rank}`;
-      outfitEl.innerHTML = `<b>Sắc linh khí:</b> ${d.cloud}`;
-      descEl.textContent = d.desc;
-
-      barEl.style.width = `${p}%`;
-      progTextEl.textContent = `Độ cảm ngộ: ${p}%`;
-      trainBtn.disabled = p >= 100;
-      trainBtn.textContent = p >= 100 ? 'Đã Viên Mãn Đỉnh Này' : 'Tu Luyện Trên Đỉnh Này (+25%)';
-
-      stageBadge.textContent = `Đang chú ý: ${d.name} (${d.outfit})`;
-      spotLight.color.set(d.cloud);
-
-      Array.from(tabsEl.children).forEach((el, idx) => {
-        el.classList.toggle('active', idx === currentIdx);
-      });
-    }
-
-    trainBtn.addEventListener('click', () => {
-      progress[currentIdx] = Math.min(100, progress[currentIdx] + 25);
-      const d = peaksData[currentIdx];
-      statusLog.textContent = `Đang hấp thu linh khí tại ${d.name}... (${progress[currentIdx]}%)`;
-      updateView();
-    });
-
-    updateView();
 
     let camAngle = 0;
     function animate() {
       requestAnimationFrame(animate);
       const t = Date.now() * 0.002;
-
       peaks3D.forEach((pk, idx) => {
-        pk.cloud.position.y = pk.height + 0.45 + Math.sin(t * 0.8 + idx) * 0.12;
+        pk.cloud.position.y = pk.h + 0.45 + Math.sin(t * 0.8 + idx) * 0.12;
         pk.cloud.rotation.y += 0.0025;
-        pk.cultivator.position.y = pk.height + 0.92 + Math.sin(t * 1.1 + idx) * 0.09;
-        if (pk.ring.visible) pk.ring.rotation.z -= 0.015;
+        pk.cult.position.y = pk.h + 0.92 + Math.sin(t * 1.1 + idx) * 0.09;
+        // Khi PK mở, mọi tu sĩ hướng sự chú ý về sân đấu trung tâm
+        if (pkModeActive) {
+          pk.cult.lookAt(0, pk.cult.position.y, 0);
+        }
       });
 
-      const active = peaks3D[currentIdx];
-      spotLight.position.set(active.x * 0.85, active.height + 3, active.z * 0.85);
-
-      camAngle += 0.002;
+      camAngle += pkModeActive ? 0.004 : 0.0018;
       camera.position.x = Math.sin(camAngle) * 26;
       camera.position.z = Math.cos(camAngle) * 26;
       camera.lookAt(0, 5.5, 0);
-
-      arenaRing.rotation.z += 0.004;
       renderer.render(scene, camera);
     }
     animate();
 
-    window.addEventListener('resize', () => {
-      if (!container.clientWidth || !container.clientHeight) return;
-      camera.aspect = container.clientWidth / container.clientHeight;
-      camera.updateProjectionMatrix();
-      renderer.setSize(container.clientWidth, container.clientHeight);
-    });
+    /* ===== TRẠNG THÁI NGƯỜI CHƠI & ADMIN HACK ===== */
+    let level = 1;
+    let exp = 0;
+    let maxExp = 100;
+    let spiritStones = 100;
+    let robbedCount = 0;
+    let pendingTreasureIndex = null;
+    let robTimer = null;
+    let robSecondsLeft = 0;
+    let readyForTribulation = false;
+    let tribStep = 0;
 
-    /* ===== DỮ LIỆU 30 VẬT PHẨM ===== */
+    let hackTribSuccess = false;
+    let hackGodMode = false;
+
     const rarityColors = {
       "Phàm": "#aaa69b",
       "Hoàng": "#e4bd56",
@@ -830,229 +960,522 @@
       "Thánh": "#ff9d55"
     };
 
+    const rarityRankOrder = {
+      "Phàm": 1,
+      "Hoàng": 2,
+      "Huyền": 3,
+      "Địa": 4,
+      "Thiên": 5,
+      "Thánh": 6
+    };
+
+    // Xác suất từ thấp đến cao theo thứ tự phẩm cấp (tổng = 100)
+    const rarityDropWeights = [
+      { rarity: "Phàm", weight: 36, expGain: 25 },
+      { rarity: "Hoàng", weight: 26, expGain: 45 },
+      { rarity: "Huyền", weight: 18, expGain: 75 },
+      { rarity: "Địa", weight: 11, expGain: 120 },
+      { rarity: "Thiên", weight: 6, expGain: 200 },
+      { rarity: "Thánh", weight: 3, expGain: 350 }
+    ];
+
     const itemsData = [
-      ["Linh Thảo", "Phàm", "🌿", 10, "Thảo dược phổ thông, hồi phục một chút sinh lực."],
-      ["Hạ Phẩm Linh Thạch", "Phàm", "💎", 20, "Chứa linh khí yếu, dùng để tu luyện."],
-      ["Tụ Khí Đan", "Phàm", "🔴", 30, "Hỗ trợ hấp thu linh khí, tăng tốc độ tu luyện."],
-      ["Thanh Mộc Phù", "Phàm", "📜", 40, "Tạo một lớp mộc linh hộ thể yếu."],
-      ["Thiết Mộc Kiếm", "Phàm", "🗡️", 50, "Kiếm gỗ linh thiết, tăng nhẹ công kích."],
-
-      ["Hoàng Ngọc", "Hoàng", "🟡", 100, "Ngọc thạch chứa hoàng linh khí."],
-      ["Kim Tủy Đan", "Hoàng", "🟠", 150, "Tăng cường thể chất và kinh mạch."],
-      ["Hộ Thân Linh Phù", "Hoàng", "📜", 200, "Tạo lá chắn linh lực trong thời gian ngắn."],
-      ["Xích Viêm Thạch", "Hoàng", "🔥", 250, "Phát ra nhiệt lượng, tăng uy lực hỏa thuật."],
-      ["Kim Cương Thuẫn", "Hoàng", "🛡️", 300, "Linh thuẫn vàng, tăng khả năng phòng ngự."],
-
-      ["Huyền Băng Tủy", "Huyền", "❄️", 500, "Hàn khí bao quanh, giảm tốc đối thủ."],
-      ["Tử Tâm Đan", "Huyền", "🟣", 650, "Tăng độ tinh thuần của linh lực."],
-      ["Huyền Thiết Kiếm", "Huyền", "⚔️", 800, "Kiếm khí xanh lam, tăng sức mạnh kiếm thuật."],
-      ["Ngự Phong Phù", "Huyền", "🌪️", 950, "Tạo luồng gió nâng thân, tăng tốc di chuyển."],
-      ["Linh Hồn Châu", "Huyền", "🔮", 1100, "Phát ra ánh sáng tím, bảo vệ thần thức."],
-
-      ["Địa Tâm Hỏa Tinh", "Địa", "🌋", 2000, "Hỏa diễm địa tâm, tăng uy lực hỏa công."],
-      ["Long Huyết Đan", "Địa", "🐉", 2500, "Long khí bùng phát, cường hóa thân thể."],
-      ["Cửu Chuyển Linh Giáp", "Địa", "🛡️", 3000, "Giáp linh quang chín tầng, giảm sát thương."],
-      ["Trấn Hồn Chung", "Địa", "🔔", 3500, "Chuông đồng phát chấn động thần hồn."],
-      ["Địa Mạch Linh Ngọc", "Địa", "💠", 4000, "Hấp thu địa khí, tăng tốc hồi phục linh lực."],
-
-      ["Cửu Thiên Thần Thạch", "Thiên", "☄️", 8000, "Thần thạch phát sáng, chứa thiên địa tinh hoa."],
-      ["Phượng Hoàng Niết Bàn Đan", "Thiên", "🪶", 10000, "Tạo phượng hoàng hư ảnh, hồi phục mạnh mẽ."],
-      ["Thiên Lôi Kiếm", "Thiên", "⚡", 12000, "Lôi điện quấn quanh kiếm, tăng sát thương."],
-      ["Vạn Linh Tiên Hồ", "Thiên", "🏺", 15000, "Tụ tập linh khí, hỗ trợ hồi phục."],
-      ["Thiên Cơ Bảo Giám", "Thiên", "📖", 18000, "Chiếu sáng thiên cơ, tăng khả năng cảm nhận."],
-
-      ["Hỗn Độn Nguyên Tinh", "Thánh", "🌌", 50000, "Hỗn độn khí xoay chuyển, tăng cường mọi thuộc tính."],
-      ["Bất Diệt Thánh Đan", "Thánh", "🔱", 70000, "Thánh lực bảo vệ, tăng khả năng sinh tồn."],
-      ["Vạn Đạo Thánh Kiếm", "Thánh", "⚔️", 100000, "Kiếm quang vạn đạo, uy áp vạn vật."],
-      ["Luân Hồi Thánh Châu", "Thánh", "☯️", 150000, "Luân hồi quang bao phủ, phục hồi sinh cơ."],
-      ["Sáng Thế Thần Ấn", "Thánh", "👑", 300000, "Thần ấn khai mở thánh quang, áp chế linh bảo."]
+      ["Linh Thảo", "Phàm", "🌿", 10, "Thảo dược phổ thông, hồi phục 600 HP."],
+      ["Hạ Phẩm Linh Thạch", "Phàm", "💎", 20, "Chứa linh khí yếu, hồi 400 MP."],
+      ["Tụ Khí Đan", "Phàm", "🔴", 30, "Tăng 30 EXP tu luyện."],
+      ["Thanh Mộc Phù", "Phàm", "📜", 40, "Hộ thể nhẹ, hồi 800 HP."],
+      ["Thiết Mộc Kiếm", "Phàm", "🗡️", 50, "Kiếm gỗ linh thiết."],
+      ["Hoàng Ngọc", "Hoàng", "🟡", 100, "Hồi 1200 HP & 600 MP."],
+      ["Kim Tủy Đan", "Hoàng", "🟠", 150, "Tăng 60 EXP & 1000 HP."],
+      ["Hộ Thân Linh Phù", "Hoàng", "📜", 200, "Tạo lá chắn linh lực."],
+      ["Xích Viêm Thạch", "Hoàng", "🔥", 250, "Hỏa linh tụ nhiệt."],
+      ["Kim Cương Thuẫn", "Hoàng", "🛡️", 300, "Hồi 1500 HP."],
+      ["Huyền Băng Tủy", "Huyền", "❄️", 500, "Hàn khí ngưng tụ."],
+      ["Tử Tâm Đan", "Huyền", "🟣", 650, "Tăng 120 EXP."],
+      ["Huyền Thiết Kiếm", "Huyền", "⚔️", 800, "Kiếm khí xanh lam."],
+      ["Ngự Phong Phù", "Huyền", "🌪️", 950, "Hồi 1200 MP."],
+      ["Linh Hồn Châu", "Huyền", "🔮", 1100, "Bảo vệ thần thức."],
+      ["Địa Tâm Hỏa Tinh", "Địa", "🌋", 2000, "Hỏa diễm địa tâm."],
+      ["Long Huyết Đan", "Địa", "🐉", 2500, "Hồi 2500 HP & 150 EXP."],
+      ["Cửu Chuyển Linh Giáp", "Địa", "🛡️", 3000, "Giáp linh quang chín tầng."],
+      ["Trấn Hồn Chung", "Địa", "🔔", 3500, "Chấn động thần hồn."],
+      ["Địa Mạch Linh Ngọc", "Địa", "💠", 4000, "Hồi 2000 MP."],
+      ["Cửu Thiên Thần Thạch", "Thiên", "☄️", 8000, "Thiên địa tinh hoa."],
+      ["Phượng Hoàng Niết Bàn Đan", "Thiên", "🪶", 10000, "Hồi trọn HP và MP."],
+      ["Thiên Lôi Kiếm", "Thiên", "⚡", 12000, "Lôi điện quấn thân."],
+      ["Vạn Linh Tiên Hồ", "Thiên", "🏺", 15000, "Tụ tập linh khí."],
+      ["Thiên Cơ Bảo Giám", "Thiên", "📖", 18000, "Chiếu sáng thiên cơ."],
+      ["Hỗn Độn Nguyên Tinh", "Thánh", "🌌", 50000, "Tăng 300 EXP & hồi trọn HP/MP."],
+      ["Bất Diệt Thánh Đan", "Thánh", "🔱", 70000, "Thánh lực bảo vệ."],
+      ["Vạn Đạo Thánh Kiếm", "Thánh", "⚔️", 100000, "Kiếm quang vạn đạo."],
+      ["Luân Hồi Thánh Châu", "Thánh", "☯️", 150000, "Luân hồi quang bao phủ."],
+      ["Sáng Thế Thần Ấn", "Thánh", "👑", 300000, "Thần ấn khai mở thánh quang."]
     ];
 
     let itemFilter = "Tất cả";
     let itemQuantities = Array(30).fill(1);
 
-    function renderFilters() {
-      const levels = ["Tất cả", "Phàm", "Hoàng", "Huyền", "Địa", "Thiên", "Thánh"];
-      document.getElementById("itemFilters").innerHTML =
-        levels.map(level => `
-          <button class="${itemFilter === level ? 'selected' : ''}"
-            onclick="setItemFilter('${level}')">${level}</button>
-        `).join("");
+    function getRealmName(lvl) {
+      if (lvl <= 2) return "Luyện Khí";
+      if (lvl <= 4) return "Trúc Cơ";
+      if (lvl <= 6) return "Kim Đan";
+      if (lvl <= 8) return "Nguyên Anh";
+      if (lvl <= 10) return "Hóa Thần";
+      return "Thánh Hoàng";
     }
 
-    function setItemFilter(level) {
-      itemFilter = level;
+    function getTribFailRate() {
+      // Khởi đầu 20% thất bại (80% thành công), tăng dần theo cấp (tối đa 75%)
+      return Math.min(75, 15 + level * 5);
+    }
+
+    function updateStatusUI() {
+      document.getElementById("playerLevelText").textContent = `Cấp ${level} · ${getRealmName(level)}`;
+      document.getElementById("playerExpText").textContent = `${exp} / ${maxExp}`;
+      document.getElementById("playerExpBar").style.width = `${Math.min(100, (exp / maxExp) * 100)}%`;
+      document.getElementById("spiritStoneText").textContent = spiritStones.toLocaleString("vi-VN");
+      document.getElementById("robCountText").textContent = `${robbedCount} / 3 lần`;
+      document.getElementById("pkStatusText").textContent = pkModeActive ? "🔥 ĐANG SINH TỬ PK" : "Bình thường";
+
+      const canLiar = robbedCount > 3 && !pkModeActive;
+      document.getElementById("liarBtn").disabled = !canLiar;
+
+      const failRate = getTribFailRate();
+      document.getElementById("tribulationCount").textContent =
+        `Cấp hiện tại: ${level} · Tỷ lệ thất bại: ${failRate}% | Thành công: ${100 - failRate}%`;
+    }
+
+    /* ===== 1. ĐÀO BẢO (3S CƯỚP BẢO) & 3. TRỪNG PHẠT ===== */
+    function pickWeightedRarity() {
+      const r = Math.random() * 100;
+      let acc = 0;
+      for (const entry of rarityDropWeights) {
+        acc += entry.weight;
+        if (r <= acc) return entry;
+      }
+      return rarityDropWeights[0];
+    }
+
+    function digTreasure() {
+      if (pendingTreasureIndex !== null) {
+        document.getElementById("digLog").innerHTML =
+          "⏳ Đang trong thời gian 3s tranh đoạt bảo vật vừa đào lên!";
+        return;
+      }
+
+      const tier = pickWeightedRarity();
+      const pool = itemsData
+        .map((it, idx) => ({ it, idx }))
+        .filter(x => x.it[1] === tier.rarity);
+      const chosen = pool[Math.floor(Math.random() * pool.length)];
+
+      pendingTreasureIndex = chosen.idx;
+      exp += tier.expGain;
+      spiritStones += chosen.it[3];
+
+      if (exp >= maxExp) {
+        readyForTribulation = true;
+        document.getElementById("tribulationStatus").innerHTML =
+          `⚡ Đã tích lũy đủ EXP (${exp}/${maxExp}) để đột phá lên <b>Cấp ${level + 1}</b>! Hãy bấm <b>KÍCH HOẠT THIÊN KIẾP</b>.`;
+      }
+
+      robSecondsLeft = 3;
+      document.getElementById("robBtn").disabled = false;
+      document.getElementById("digLog").innerHTML = `
+        💎 Đào được <b>${chosen.it[0]}</b> (<i>${chosen.it[1]} phẩm</i>, giá trị ${chosen.it[3].toLocaleString("vi-VN")} Linh thạch) · +${tier.expGain} EXP!<br>
+        ⏳ Còn <b>3.0s</b> để tu sĩ cấp cao hơn cướp! Nếu không bị cướp kịp, bảo vật sẽ vào túi của bạn.
+      `;
+
+      clearInterval(robTimer);
+      robTimer = setInterval(() => {
+        robSecondsLeft -= 0.5;
+        if (robSecondsLeft > 0) {
+          document.getElementById("digLog").innerHTML = `
+            💎 Bảo vật <b>${chosen.it[0]}</b> (${chosen.it[1]} phẩm) đang chờ nhận — Tu sĩ cấp cao có thể cướp trong <b>${robSecondsLeft.toFixed(1)}s</b>!
+          `;
+        } else {
+          clearInterval(robTimer);
+          robTimer = null;
+          document.getElementById("robBtn").disabled = true;
+          if (pendingTreasureIndex !== null) {
+            itemQuantities[pendingTreasureIndex]++;
+            const itemName = itemsData[pendingTreasureIndex][0];
+            pendingTreasureIndex = null;
+            renderItems();
+            refreshDuelItemSelect();
+            updateStatusUI();
+            document.getElementById("digLog").innerHTML = `
+              ✅ Hết 3s không ai cướp kịp! <b>${itemName}</b> đã an toàn vào túi đồ của bạn.
+            `;
+          }
+        }
+      }, 500);
+
+      updateStatusUI();
+    }
+
+    function robByHigherCultivator() {
+      if (pendingTreasureIndex === null) return;
+      clearInterval(robTimer);
+      robTimer = null;
+      document.getElementById("robBtn").disabled = true;
+
+      const stolenName = itemsData[pendingTreasureIndex][0];
+      pendingTreasureIndex = null;
+      robbedCount++;
+
+      let msg = `⚔️ Một tu sĩ cấp cao hơn đã lao tới cướp mất <b>${stolenName}</b>! (Bị cướp lần thứ <b>${robbedCount}</b>)`;
+      if (robbedCount > 3) {
+        msg += `<br>💢 Bạn đã bị cướp quá 3 lần! Tính năng <b>"LÃO TỬ LIỀU VỚI NGƯƠI"</b> đã sẵn sàng!`;
+      }
+      document.getElementById("digLog").innerHTML = msg;
+      updateStatusUI();
+    }
+
+    function activateLiarPK() {
+      if (robbedCount <= 3) {
+        alert("Chưa bị cướp quá 3 lần nên chưa thể kích hoạt Lão tử liều với ngươi!");
+        return;
+      }
+      pkModeActive = true;
+      const banner = document.getElementById("pkBanner");
+      banner.className = "pk-banner active-pk";
+      banner.textContent = "🔥 LÃO TỬ LIỀU VỚI NGƯƠI! Toàn bộ tu sĩ 7 Tiên Sơn đang nhìn hai người PK · Xóa giới hạn công pháp!";
+      document.getElementById("duelLog").innerHTML = `
+        🔥 <b>CHẾ ĐỘ SINH TỬ PK ĐÃ MỞ!</b> Toàn bộ tu sĩ trên 7 ngọn Tiên Sơn dừng tu luyện để quan chiến!<br>
+        Mọi giới hạn công pháp đã được gỡ bỏ; hãy kiểm tra <b>Giới hạn cấp công pháp hộ mình</b> trước khi ra chiêu.
+      `;
+      updateStatusUI();
+    }
+
+    /* ===== ĐỘ KIẾP (80% THÀNH CÔNG / 20% THẤT BẠI BAN ĐẦU, TĂNG DẦN THẤT BẠI THEO CẤP) ===== */
+    function startTribulation() {
+      if (exp < maxExp && !readyForTribulation) {
+        alert("Chưa đủ kinh nghiệm (EXP) để vào độ kiếp! Hãy Đào Bảo hoặc dùng Admin +500 EXP.");
+        return;
+      }
+      tribStep = 1;
+      document.getElementById("tribulationProgress").style.width = "35%";
+      document.getElementById("tribulationStatus").textContent =
+        "Hắc vân cuồn cuộn, thiên kiếp sắp giáng xuống! Bấm VẬN CÔNG CHỐNG KIẾP!";
+      document.getElementById("startTribulation").disabled = true;
+      document.getElementById("resistTribulation").disabled = false;
+    }
+
+    function resistTribulation() {
+      const l = document.getElementById("lightning");
+      l.classList.remove("strike");
+      void l.offsetWidth;
+      l.classList.add("strike");
+
+      const failRate = getTribFailRate();
+      const roll = Math.random() * 100;
+      const passed = hackTribSuccess ? true : (roll >= failRate);
+
+      document.getElementById("tribulationProgress").style.width = "100%";
+      document.getElementById("resistTribulation").disabled = true;
+      document.getElementById("startTribulation").disabled = false;
+
+      if (passed) {
+        level++;
+        exp = Math.max(0, exp - maxExp);
+        maxExp = Math.round(maxExp * 1.35);
+        readyForTribulation = exp >= maxExp;
+        playerMaxHp += 800;
+        playerHp = playerMaxHp;
+        document.getElementById("tribulationStatus").innerHTML = `
+          ✨ <b>ĐỘ KIẾP THÀNH CÔNG!</b> Bước lên <b>Cấp ${level} (${getRealmName(level)})</b>!
+        `;
+      } else {
+        exp = Math.max(0, exp - Math.round(maxExp * 0.4));
+        playerHp = Math.max(100, playerHp - 1500);
+        document.getElementById("tribulationStatus").innerHTML = `
+          💥 <b>ĐỘ KIẾP THẤT BẠI!</b> Lôi kiếp đánh trọng thương, mất một phần EXP và sinh lực!
+        `;
+      }
+      syncDuelBars();
+      updateStatusUI();
+    }
+
+    /* ===== VẠN BẢO CÁC & TÀNG KINH CÁC ===== */
+    function renderFilters() {
+      const levels = ["Tất cả", "Phàm", "Hoàng", "Huyền", "Địa", "Thiên", "Thánh"];
+      document.getElementById("itemFilters").innerHTML = levels.map(lv => `
+        <button class="${itemFilter === lv ? 'selected' : ''}" onclick="setItemFilter('${lv}')">${lv}</button>
+      `).join("");
+    }
+
+    function setItemFilter(lv) {
+      itemFilter = lv;
       renderFilters();
       renderItems();
     }
 
     function renderItems() {
       const grid = document.getElementById("itemGrid");
-      const filtered = itemsData
-        .map((item, index) => ({ item, index }))
+      const list = itemsData.map((item, index) => ({ item, index }))
         .filter(x => itemFilter === "Tất cả" || x.item[1] === itemFilter);
 
-      grid.innerHTML = filtered.map(({ item, index }) => `
+      grid.innerHTML = list.map(({ item, index }) => `
         <div class="item-card" style="--rarity:${rarityColors[item[1]]}">
           <div class="item-icon">${item[2]}</div>
           <div class="rarity-label">${item[1]} phẩm</div>
           <h3>${item[0]}</h3>
           <p>${item[4]}</p>
-          <p class="item-value">Giá trị: ${item[3].toLocaleString("vi-VN")} Linh thạch</p>
-          <p>Số lượng: ${itemQuantities[index]}</p>
-          <button onclick="useItem(${index})" ${itemQuantities[index] <= 0 ? "disabled" : ""}>
-            SỬ DỤNG
-          </button>
+          <p class="item-value">${item[3].toLocaleString("vi-VN")} Linh thạch</p>
+          <p>Số lượng: <b>${itemQuantities[index]}</b></p>
+          <button onclick="useItem(${index})" ${itemQuantities[index] <= 0 ? "disabled" : ""}>SỬ DỤNG</button>
         </div>
       `).join("");
     }
 
     function useItem(index) {
-      if (itemQuantities[index] <= 0) {
-        alert("Vật phẩm đã hết!");
-        return;
-      }
-      const item = itemsData[index];
+      if (itemQuantities[index] <= 0) return;
       itemQuantities[index]--;
+      exp += 15;
+      playerHp = Math.min(playerMaxHp, playerHp + 500);
+      if (exp >= maxExp) readyForTribulation = true;
       renderItems();
-      alert("Đã sử dụng " + item[0] + "!\nHiệu ứng: " + item[4]);
+      refreshDuelItemSelect();
+      syncDuelBars();
+      updateStatusUI();
+      alert(`Đã sử dụng ${itemsData[index][0]} (+15 EXP, +500 HP)!`);
     }
 
-    /* ===== 10 BỘ CÔNG PHÁP ===== */
     const techniquesData = [
-      {
-        name: "Toái Thạch Quyền", rank: "Phàm", icon: "👊",
-        damage: 100, element: "Quyền phong",
-        effect: "Một quyền đánh vỡ đá, tạo chấn động nhỏ.",
-        visual: "💥"
-      },
-      {
-        name: "Liệt Phong Đao Pháp", rank: "Phàm", icon: "🗡️",
-        damage: 150, element: "Phong",
-        effect: "Đao khí xé gió, tạo vệt gió sắc bén.",
-        visual: "🌪️"
-      },
-      {
-        name: "Kim Dương Chưởng", rank: "Hoàng", icon: "🔥",
-        damage: 350, element: "Hỏa",
-        effect: "Chưởng lực vàng rực, hỏa diễm bùng nổ.",
-        visual: "🔥"
-      },
-      {
-        name: "Hàn Băng Kiếm Quyết", rank: "Hoàng", icon: "❄️",
-        damage: 400, element: "Băng",
-        effect: "Kiếm khí đóng băng không gian xung quanh.",
-        visual: "❄️"
-      },
-      {
-        name: "Huyền Lôi Chỉ", rank: "Huyền", icon: "⚡",
-        damage: 750, element: "Lôi",
-        effect: "Một chỉ dẫn động lôi điện, đánh thẳng mục tiêu.",
-        visual: "⚡"
-      },
-      {
-        name: "Cửu Ảnh Bộ", rank: "Huyền", icon: "👤",
-        damage: 600, element: "Ảnh",
-        effect: "Chín đạo tàn ảnh xuất hiện, liên tiếp công kích.",
-        visual: "🌑"
-      },
-      {
-        name: "Địa Sát Trấn Sơn Quyết", rank: "Địa", icon: "⛰️",
-        damage: 1500, element: "Địa",
-        effect: "Hư ảnh núi lớn giáng xuống, tạo địa chấn.",
-        visual: "🌋"
-      },
-      {
-        name: "Phần Thiên Kiếm Kinh", rank: "Địa", icon: "🔥",
-        damage: 1800, element: "Hỏa",
-        effect: "Hỏa kiếm khổng lồ chém xuống, thiêu đốt mục tiêu.",
-        visual: "☄️"
-      },
-      {
-        name: "Cửu Thiên Thần Lôi Điển", rank: "Thiên", icon: "🌩️",
-        damage: 3500, element: "Thần lôi",
-        effect: "Chín tầng thần lôi từ trên trời giáng xuống.",
-        visual: "🌩️"
-      },
-      {
-        name: "Hỗn Độn Khai Thiên Kinh", rank: "Thánh", icon: "🌌",
-        damage: 10000, element: "Hỗn độn",
-        effect: "Hỗn độn chi lực hội tụ, khai thiên lập địa.",
-        visual: "🌌"
-      }
+      { name: "Toái Thạch Quyền", rank: "Phàm", icon: "👊", damage: 250, element: "Quyền phong", effect: "Một quyền đánh vỡ đá.", visual: "💥" },
+      { name: "Liệt Phong Đao Pháp", rank: "Phàm", icon: "🗡️", damage: 350, element: "Phong", effect: "Đao khí xé gió.", visual: "🌪️" },
+      { name: "Kim Dương Chưởng", rank: "Hoàng", icon: "🔥", damage: 650, element: "Hỏa", effect: "Chưởng lực vàng rực.", visual: "🔥" },
+      { name: "Hàn Băng Kiếm Quyết", rank: "Hoàng", icon: "❄️", damage: 750, element: "Băng", effect: "Kiếm khí hàn băng.", visual: "❄️" },
+      { name: "Huyền Lôi Chỉ", rank: "Huyền", icon: "⚡", damage: 1200, element: "Lôi", effect: "Dẫn động lôi điện.", visual: "⚡" },
+      { name: "Cửu Ảnh Bộ", rank: "Huyền", icon: "👤", damage: 1050, element: "Ảnh", effect: "Chín đạo tàn ảnh.", visual: "🌑" },
+      { name: "Địa Sát Trấn Sơn Quyết", rank: "Địa", icon: "⛰️", damage: 2000, element: "Địa", effect: "Sơn thể chấn động.", visual: "🌋" },
+      { name: "Phần Thiên Kiếm Kinh", rank: "Địa", icon: "🔥", damage: 2400, element: "Hỏa", effect: "Hỏa kiếm chém xuống.", visual: "☄️" },
+      { name: "Cửu Thiên Thần Lôi Điển", rank: "Thiên", icon: "🌩️", damage: 4200, element: "Thần lôi", effect: "Chín tầng thần lôi.", visual: "🌩️" },
+      { name: "Hỗn Độn Khai Thiên Kinh", rank: "Thánh", icon: "🌌", damage: 9500, element: "Hỗn độn", effect: "Khai thiên lập địa.", visual: "🌌" }
     ];
 
-    let enemyHealth = 10000;
-    const maxEnemyHealth = 10000;
-    let selectedTechnique = -1;
-
     function renderTechniques() {
-      document.getElementById("techniqueGrid").innerHTML =
-        techniquesData.map((t, i) => `
-          <div class="technique-card" style="--rarity:${rarityColors[t.rank]}">
-            <div class="item-icon">${t.icon}</div>
-            <div class="rarity-label">${t.rank} cấp công pháp</div>
-            <h3>${t.name}</h3>
-            <p><b>Thuộc tính:</b> ${t.element}</p>
-            <p><b>Sát thương:</b> ${t.damage.toLocaleString("vi-VN")}</p>
-            <p>${t.effect}</p>
-            <button onclick="castTechnique(${i})">THI TRIỂN CÔNG PHÁP</button>
-          </div>
-        `).join("");
+      document.getElementById("techniqueGrid").innerHTML = techniquesData.map((t, i) => `
+        <div class="technique-card" style="--rarity:${rarityColors[t.rank]}">
+          <div class="item-icon">${t.icon}</div>
+          <div class="rarity-label">${t.rank} cấp công pháp</div>
+          <h3>${t.name}</h3>
+          <p><b>Thuộc tính:</b> ${t.element}</p>
+          <p><b>Sát thương:</b> ${t.damage.toLocaleString("vi-VN")}</p>
+          <p>${t.effect}</p>
+          <button onclick="selectAndCast(${i})">THI TRIỂN CÔNG PHÁP</button>
+        </div>
+      `).join("");
+
+      const sel = document.getElementById("duelTechnique");
+      sel.innerHTML = techniquesData.map((t, i) =>
+        `<option value="${i}">${t.name} [${t.rank} cấp - ${t.damage} DMG]</option>`
+      ).join("");
     }
 
-    function castTechnique(index) {
-      const t = techniquesData[index];
-      selectedTechnique = index;
+    function refreshDuelItemSelect() {
+      const sel = document.getElementById("duelItem");
+      const available = itemsData
+        .map((it, idx) => ({ it, idx, qty: itemQuantities[idx] }))
+        .filter(x => x.qty > 0);
+      sel.innerHTML = available.length
+        ? available.map(x => `<option value="${x.idx}">${x.it[0]} (x${x.qty})</option>`).join("")
+        : `<option value="">-- Túi đồ trống --</option>`;
+    }
 
-      if (enemyHealth <= 0) {
-        document.getElementById("battleLog").innerHTML =
-          "Yêu thú đã bị đánh bại! Hãy bấm Triệu Hồi Yêu Thú Mới.";
-        return;
-      }
+    /* ===== 4. PK & 5. THẦN HỒN TIÊU TÁN ===== */
+    let playerMaxHp = 5000;
+    let playerHp = 5000;
+    let playerMp = 3000;
+    let enemyMaxHp = 8000;
+    let enemyHp = 8000;
+    let enemyMp = 2000;
+    let defending = false;
 
-      const damage = t.damage;
-      enemyHealth = Math.max(0, enemyHealth - damage);
+    function syncDuelBars() {
+      document.getElementById("playerHpText").textContent = `${Math.max(0, playerHp)}/${playerMaxHp}`;
+      document.getElementById("playerHpBar").style.width = `${Math.max(0, (playerHp / playerMaxHp) * 100)}%`;
+      document.getElementById("playerMpText").textContent = `${Math.max(0, playerMp)}/3000`;
+      document.getElementById("playerMpBar").style.width = `${Math.max(0, (playerMp / 3000) * 100)}%`;
 
-      const enemy = document.getElementById("enemy");
-      enemy.classList.remove("skill-flash");
-      void enemy.offsetWidth;
-      enemy.classList.add("skill-flash");
-      enemy.style.setProperty("--rarity", rarityColors[t.rank]);
+      document.getElementById("enemyHpText").textContent = `${Math.max(0, enemyHp)}/${enemyMaxHp}`;
+      document.getElementById("duelEnemyHpBar").style.width = `${Math.max(0, (enemyHp / enemyMaxHp) * 100)}%`;
+      document.getElementById("enemyMpText").textContent = `${Math.max(0, enemyMp)}/2000`;
+      document.getElementById("enemyMpBar").style.width = `${Math.max(0, (enemyMp / 2000) * 100)}%`;
+    }
 
-      document.getElementById("enemyHp").style.width =
-        (enemyHealth / maxEnemyHealth * 100) + "%";
+    function triggerSoulVanish(reason) {
+      // Thần hồn tiêu tán: HP về 0, EXP về 0, xóa toàn bộ vật phẩm
+      playerHp = 0;
+      exp = 0;
+      readyForTribulation = false;
+      itemQuantities = Array(30).fill(0);
+      pkModeActive = false;
 
-      document.getElementById("hpText").innerText =
-        `Sinh lực: ${enemyHealth.toLocaleString("vi-VN")} / ${maxEnemyHealth.toLocaleString("vi-VN")}`;
+      renderItems();
+      refreshDuelItemSelect();
+      syncDuelBars();
+      updateStatusUI();
 
-      document.getElementById("battleLog").innerHTML = `
-        <span style="color:${rarityColors[t.rank]}">
-          ✦ ${t.visual} ${t.name} đã được thi triển!<br>
-          ${t.effect}<br>
-          Sát thương gây ra: ${damage.toLocaleString("vi-VN")}
-        </span>
-        <br>${enemyHealth === 0 ? "🏆 Yêu thú đã bị đánh bại!" : "Yêu thú chịu công kích!"}
+      document.getElementById("pkBanner").className = "pk-banner";
+      document.getElementById("pkBanner").textContent = "💀 THẦN HỒN TIÊU TÁN! HP = 0 · EXP = 0 · TOÀN BỘ VẬT PHẨM ĐÃ BỊ XÓA!";
+      document.getElementById("duelLog").innerHTML = `
+        💀 <b>THẦN HỒN TIÊU TÁN!</b> (${reason})<br>
+        Sinh lực về 0, kinh nghiệm về 0 và toàn bộ vật phẩm trong túi đã tan biến thành hư không!
       `;
     }
 
-    function resetEnemy() {
-      enemyHealth = maxEnemyHealth;
-      document.getElementById("enemyHp").style.width = "100%";
-      document.getElementById("hpText").innerText =
-        `Sinh lực: ${maxEnemyHealth.toLocaleString("vi-VN")} / ${maxEnemyHealth.toLocaleString("vi-VN")}`;
-      document.getElementById("battleLog").innerText =
-        "Yêu thú mới đã xuất hiện!";
+    function selectAndCast(idx) {
+      document.getElementById("duelTechnique").value = idx;
+      playerAttack();
+    }
+
+    function playerAttack() {
+      if (playerHp <= 0) {
+        alert("Thần hồn đã tiêu tán! Hãy bấm KHIÊU CHIẾN LẠI hoặc dùng Admin để hồi phục.");
+        return;
+      }
+      const t = techniquesData[Number(document.getElementById("duelTechnique").value)];
+      // Khi PK: xóa mọi giới hạn công pháp (dùng được mọi chiêu dù cấp thấp)
+      const dmg = pkModeActive ? Math.round(t.damage * 1.25) : t.damage;
+      enemyHp = Math.max(0, enemyHp - dmg);
+
+      document.getElementById("enemyFighter").classList.remove("hit");
+      void document.getElementById("enemyFighter").offsetWidth;
+      document.getElementById("enemyFighter").classList.add("hit");
+      document.getElementById("duelEffects").textContent = `${t.visual} ${t.name} (-${dmg} HP)`;
+
+      let logHtml = `⚔️ Bạn thi triển <b>${t.name}</b> gây <b>${dmg}</b> sát thương!`;
+
+      if (enemyHp <= 0) {
+        exp += 120;
+        if (exp >= maxExp) readyForTribulation = true;
+        logHtml += `<br>🏆 Huyền Giáp Yêu Vương đã bị đánh bại! (+120 EXP)`;
+        syncDuelBars();
+        updateStatusUI();
+        document.getElementById("duelLog").innerHTML = logHtml;
+        return;
+      }
+
+      // Đối thủ phản công — áp dụng "Giới hạn cấp công pháp hộ mình"
+      const capRank = rarityRankOrder[document.getElementById("selfCapSelect").value] || 6;
+      const allowedEnemyTechs = techniquesData.filter(x => rarityRankOrder[x.rank] <= capRank);
+      const enemyTech = allowedEnemyTechs[Math.floor(Math.random() * allowedEnemyTechs.length)] || techniquesData[0];
+
+      let incoming = Math.round(enemyTech.damage * 0.45);
+      if (defending) {
+        incoming = Math.round(incoming * 0.35);
+        defending = false;
+      }
+      if (hackGodMode) incoming = 0;
+
+      playerHp = Math.max(0, playerHp - incoming);
+      document.getElementById("playerFighter").classList.remove("hit");
+      void document.getElementById("playerFighter").offsetWidth;
+      document.getElementById("playerFighter").classList.add("hit");
+
+      logHtml += `<br>👹 Đối thủ dùng <b>${enemyTech.name}</b> (${enemyTech.rank} cấp, giới hạn hộ mình: ${document.getElementById("selfCapSelect").value}) gây <b>${incoming}</b> sát thương!`;
+
+      syncDuelBars();
+      document.getElementById("duelLog").innerHTML = logHtml;
+
+      if (playerHp <= 0 && !hackGodMode) {
+        triggerSoulVanish("Bị đánh bại trên Sinh Tử Đấu Pháp");
+      }
+    }
+
+    function playerUseItem() {
+      const idxVal = document.getElementById("duelItem").value;
+      if (idxVal === "") return;
+      useItem(Number(idxVal));
+    }
+
+    function playerDefend() {
+      defending = true;
+      playerMp = Math.min(3000, playerMp + 400);
+      syncDuelBars();
+      document.getElementById("duelLog").innerHTML = "🛡️ Bạn vận linh lực hộ thể, giảm mạnh sát thương đòn kế tiếp (+400 MP).";
+    }
+
+    function resetDuel() {
+      playerHp = playerMaxHp;
+      playerMp = 3000;
+      enemyHp = enemyMaxHp;
+      enemyMp = 2000;
+      defending = false;
+      syncDuelBars();
+      document.getElementById("duelLog").innerHTML = "🔄 Đã thiết lập lại trận đấu mới!";
+    }
+
+    /* ===== ADMIN HACK ===== */
+    function adminAddExp() {
+      exp += 500;
+      readyForTribulation = true;
+      updateStatusUI();
+      document.getElementById("tribulationStatus").innerHTML =
+        "🛠️ Admin đã cộng +500 EXP! Có thể bấm <b>KÍCH HOẠT THIÊN KIẾP</b> ngay.";
+    }
+
+    function adminAddStones() {
+      spiritStones += 100000;
+      itemQuantities = itemQuantities.map(q => q + 5);
+      renderItems();
+      refreshDuelItemSelect();
+      updateStatusUI();
+    }
+
+    function adminToggleTribLuck() {
+      hackTribSuccess = !hackTribSuccess;
+      const btn = document.getElementById("hackTribBtn");
+      btn.classList.toggle("active-hack", hackTribSuccess);
+      btn.textContent = `100% Độ Kiếp Thành Công: ${hackTribSuccess ? "BẬT" : "TẮT"}`;
+    }
+
+    function adminToggleGodMode() {
+      hackGodMode = !hackGodMode;
+      if (hackGodMode) {
+        playerHp = playerMaxHp;
+        playerMp = 3000;
+        syncDuelBars();
+      }
+      const btn = document.getElementById("hackGodBtn");
+      btn.classList.toggle("active-hack", hackGodMode);
+      btn.textContent = `Bất Tử / Full HP-MP: ${hackGodMode ? "BẬT" : "TẮT"}`;
+    }
+
+    function adminUnlockPunish() {
+      robbedCount = Math.max(4, robbedCount + 1);
+      updateStatusUI();
+      document.getElementById("digLog").innerHTML =
+        "🛠️ Admin đã mở khóa trạng thái bị cướp > 3 lần! Bấm <b>LÃO TỬ LIỀU VỚI NGƯƠI (BẬT PK)</b> để vào sinh tử chiến.";
     }
 
     window.setItemFilter = setItemFilter;
     window.useItem = useItem;
-    window.castTechnique = castTechnique;
-    window.resetEnemy = resetEnemy;
+    window.selectAndCast = selectAndCast;
+    window.playerAttack = playerAttack;
+    window.playerUseItem = playerUseItem;
+    window.playerDefend = playerDefend;
+    window.resetDuel = resetDuel;
+    window.digTreasure = digTreasure;
+    window.robByHigherCultivator = robByHigherCultivator;
+    window.activateLiarPK = activateLiarPK;
+    window.startTribulation = startTribulation;
+    window.resistTribulation = resistTribulation;
+    window.triggerSoulVanish = triggerSoulVanish;
+    window.adminAddExp = adminAddExp;
+    window.adminAddStones = adminAddStones;
+    window.adminToggleTribLuck = adminToggleTribLuck;
+    window.adminToggleGodMode = adminToggleGodMode;
+    window.adminUnlockPunish = adminUnlockPunish;
 
     renderFilters();
     renderItems();
     renderTechniques();
+    refreshDuelItemSelect();
+    syncDuelBars();
+    updateStatusUI();
   </script>
 </body>
 </html>
